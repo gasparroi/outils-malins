@@ -1,6 +1,7 @@
 # Vidéo TikTok « Outils Malins »
 
-Fichier : `tiktok-outils-malins.mp4` (23 secondes, vertical 1080×1920, sous-titres intégrés, sans son).
+Fichier : `tiktok-outils-malins.mp4` (20 secondes, vertical 1080×1920, sous-titres intégrés, voix ElevenLabs « Kev » calée sur chaque scène).
+Voix seule : `voix-kev.mp3`. Il ne reste qu'à ajouter un son tendance en fond dans TikTok (volume bas, environ 15 à 20 %).
 
 ## Texte de la voix off (à faire lire par TikTok ou à enregistrer toi-même)
 
