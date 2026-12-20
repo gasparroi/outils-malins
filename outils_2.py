@@ -358,63 +358,6 @@ $("ar").oninput();
 """,
 )
 
-# ---------------------------------------------------------------- ROUE
-pages["roue-de-la-fortune"] = tool_page(
-    "roue-de-la-fortune",
-    "Roue de la fortune",
-    "Roue de la fortune en ligne : roue aléatoire pour tirer au sort",
-    "Crée ta roue de la fortune en ligne avec tes propres choix, fais-la tourner et laisse le hasard décider. Gratuit, idéal pour les jeux, la classe ou les concours.",
-    "Écris tes choix, un par ligne, puis fais tourner la roue. Parfait pour décider qui commence, quoi manger ou qui gagne.",
-    """
-<div class="wheel-wrap">
-  <div class="wheel-box"><canvas id="w" width="640" height="640" aria-label="Roue de la fortune"></canvas><span class="wheel-ptr" aria-hidden="true"></span>
-    <button class="wheel-btn" id="spin">Tourner</button></div>
-  <div class="wheel-side">
-    <label>Choix (un par ligne)<textarea id="items" rows="9">Pizza
-Sushis
-Burger
-Tacos
-Crêpes
-Pâtes</textarea></label>
-    <label class="check"><input id="rm" type="checkbox"> Retirer le choix gagnant après chaque tour</label>
-  </div>
-</div>
-<p class="big center" id="res" aria-live="polite"></p>
-""",
-    """
-<h2>Comment utiliser la roue ?</h2>
-<p>Écris tes options dans la zone de texte, une par ligne : prénoms, idées de repas, défis, questions… La roue se met à jour aussitôt. Clique sur « Tourner » : elle ralentit puis s'arrête sur un choix au hasard, indiqué par le triangle.</p>
-<h2>Idées d'utilisation</h2>
-<p>Désigner l'élève qui passe au tableau, choisir un film pour la soirée, faire des défis entre amis ou en stream, choisir le gagnant d'un concours, décider de la corvée de vaisselle…</p>
-<h2>Est-ce vraiment le hasard ?</h2>
-<p>Oui. L'angle d'arrêt est tiré avec le générateur aléatoire sécurisé de ton navigateur, et chaque part a exactement la même taille : chaque choix a donc la même chance de sortir.</p>
-""",
-    [
-        ("Combien de choix puis-je mettre ?", "Autant que tu veux, mais au-delà de 30 environ les textes deviennent petits."),
-        ("Puis-je retirer le gagnant ?", "Oui, coche « Retirer le choix gagnant » : il disparaît de la liste après chaque tour."),
-    ],
-    r"""
-const $=id=>document.getElementById(id),cv=$("w"),ctx=cv.getContext("2d");
-const COL=["#1f6b57","#e8743b","#2f8f9d","#f2b33d","#6c5fa7","#d1495b","#4c9a2a","#3b6fb6"];
-let rot=0,spinning=false;const items=()=>$("items").value.split("\n").map(s=>s.trim()).filter(Boolean);
-function draw(){const L=items(),n=L.length,R=cv.width/2;ctx.clearRect(0,0,cv.width,cv.height);
- if(!n){ctx.fillStyle="#ccc";ctx.beginPath();ctx.arc(R,R,R-4,0,7);ctx.fill();return;}
- const a=2*Math.PI/n;L.forEach((t,i)=>{const s=rot+i*a-Math.PI/2;ctx.beginPath();ctx.moveTo(R,R);ctx.arc(R,R,R-4,s,s+a);ctx.closePath();
-  ctx.fillStyle=n>1&&i===n-1&&i%COL.length===0?COL[1]:COL[i%COL.length];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
-  ctx.save();ctx.translate(R,R);ctx.rotate(s+a/2);ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="middle";
-  const fs=Math.max(14,Math.min(34,260/n+10));ctx.font=`700 ${fs}px Inter,system-ui,sans-serif`;let txt=t;while(ctx.measureText(txt).width>R-90&&txt.length>2)txt=txt.slice(0,-2)+"…";ctx.fillText(txt,R-28,0);ctx.restore();});}
-function rnd(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}
-$("spin").onclick=()=>{const L=items();if(spinning||L.length<2){if(L.length<2)$("res").textContent="Ajoute au moins deux choix.";return;}
- spinning=true;$("res").textContent="";const start=rot,delta=2*Math.PI*(6+rnd()*4)+rnd()*2*Math.PI,dur=4800,t0=performance.now();
- const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
- function step(t){const k=red?1:Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);rot=start+delta*e;draw();
-  if(k<1)requestAnimationFrame(step);else{spinning=false;const n=L.length,a=2*Math.PI/n,ang=((-rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),i=Math.floor(ang/a)%n;
-   $("res").textContent="🎉 "+L[i];if($("rm").checked){const all=$("items").value.split("\n");const j=all.findIndex(x=>x.trim()===L[i]);all.splice(j,1);$("items").value=all.join("\n");rot=0;setTimeout(draw,1200);}}}
- requestAnimationFrame(step);};
-$("items").oninput=draw;document.fonts&&document.fonts.ready.then(draw);draw();
-""",
-)
-
 # ---------------------------------------------------------------- PILE OU FACE / DÉS
 pages["pile-ou-face"] = tool_page(
     "pile-ou-face",

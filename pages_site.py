@@ -5,7 +5,7 @@ sections = "".join(
     f'<section class="cat" id="{ck}"><div class="cat-h"><span class="cat-ic">{icon(ci)}</span><div><h2>{cn}</h2><p>{cd}</p></div></div>'
     f'<div class="tiles">{"".join(tile(t[0]) for t in TOOLS if t[4] == ck)}</div></section>'
     for ck, cn, ci, cd in CATEGORIES)
-popular = ["calcul-pourcentage", "calcul-moyenne", "generateur-pseudo", "nombre-en-lettres", "minuteur-chronometre", "generateur-qr-code"]
+popular = ["roue-de-la-fortune", "calcul-moyenne", "calcul-pourcentage", "generateur-pseudo", "nombre-en-lettres", "generateur-qr-code"]
 pages["index"] = layout(
     "index",
     f"{SITE_NAME} : {len(TOOLS)} outils en ligne gratuits (pourcentage, moyenne, QR code…)",
@@ -19,6 +19,12 @@ pages["index"] = layout(
     <div class="pop"><span>Populaires :</span>{"".join(f'<a href="{s}.html">{TOOL[s][1]}</a>' for s in popular)}</div>
   </div>
 </section>
+<a class="feat" href="roue-de-la-fortune.html">
+  <span class="feat-wheel" aria-hidden="true"></span>
+  <span class="feat-t"><span class="feat-tag">Nouveau</span><b>La roue de la fortune à 3 modes</b>
+  <span>🎯 Classique · 💀 Il n'en restera qu'un · 🔗 Roues liées (marque, puis modèle…)</span></span>
+  <span class="feat-go">Faire tourner →</span>
+</a>
 <p class="noresult" id="none" hidden>Aucun outil ne correspond à ta recherche.</p>
 {sections}
 <section class="why">

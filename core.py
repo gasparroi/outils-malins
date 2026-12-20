@@ -35,8 +35,8 @@ TOOLS = [
     ("majuscules-minuscules", "Majuscules / minuscules", "case-sensitive", "Convertis ton texte en un clic.", "texte"),
     ("nombre-en-lettres", "Nombre en lettres", "pen-line", "Écris un nombre ou un montant en toutes lettres.", "texte"),
     ("chiffres-romains", "Chiffres romains", "landmark", "Convertis en chiffres romains et inversement.", "texte"),
+    ("roue-de-la-fortune", "Roue de la fortune", "disc-3", "3 modes : classique, élimination et roues liées.", "hasard"),
     ("tirage-au-sort", "Tirage au sort", "shuffle", "Tire des gagnants ou crée des équipes.", "hasard"),
-    ("roue-de-la-fortune", "Roue de la fortune", "disc-3", "Fais tourner la roue pour décider au hasard.", "hasard"),
     ("pile-ou-face", "Pile ou face et dés", "coins", "Lance une pièce ou des dés virtuels.", "hasard"),
     ("generateur-pseudo", "Générateur de pseudo", "gamepad-2", "Des idées de pseudos pour jeux et réseaux.", "generateurs"),
     ("generateur-mot-de-passe", "Générateur de mot de passe", "lock-keyhole", "Un mot de passe solide en un clic.", "generateurs"),
@@ -71,7 +71,7 @@ def tile(slug):
 
 def layout(slug, title, desc, body, script="", faq=None, head_extra="", crumbs=None):
     canonical = f"{SITE_URL}/" if slug == "index" else f"{SITE_URL}/{slug}.html"
-    nav = "".join(f'<a href="index.html#{c}">{n}</a>' for c, n, *_ in CATEGORIES)
+    nav = '<a class="hot" href="roue-de-la-fortune.html">🎡 Roue</a>' + "".join(f'<a href="index.html#{c}">{n}</a>' for c, n, *_ in CATEGORIES)
     ld = []
     if faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

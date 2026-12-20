@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roue de la fortune en ligne : roue aléatoire pour tirer au sort</title>
+<title>Roue de la fortune en ligne : classique, élimination et roues liées</title>
 
-<meta name="description" content="Crée ta roue de la fortune en ligne avec tes propres choix, fais-la tourner et laisse le hasard décider. Gratuit, idéal pour les jeux, la classe ou les concours.">
+<meta name="description" content="Roue de la fortune gratuite avec 3 modes : classique, « Il n&#x27;en restera qu&#x27;un » (élimination jusqu&#x27;au dernier) et roues liées (une marque, puis ses modèles…). Modifiable et sauvegardée.">
 <link rel="canonical" href="https://outils-malins-2syg.netlify.app/roue-de-la-fortune.html">
 <meta property="og:site_name" content="Outils Malins">
-<meta property="og:title" content="Roue de la fortune en ligne : roue aléatoire pour tirer au sort">
-<meta property="og:description" content="Crée ta roue de la fortune en ligne avec tes propres choix, fais-la tourner et laisse le hasard décider. Gratuit, idéal pour les jeux, la classe ou les concours.">
+<meta property="og:title" content="Roue de la fortune en ligne : classique, élimination et roues liées">
+<meta property="og:description" content="Roue de la fortune gratuite avec 3 modes : classique, « Il n&#x27;en restera qu&#x27;un » (élimination jusqu&#x27;au dernier) et roues liées (une marque, puis ses modèles…). Modifiable et sauvegardée.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://outils-malins-2syg.netlify.app/roue-de-la-fortune.html">
 <meta property="og:locale" content="fr_FR">
@@ -19,14 +19,14 @@
 <link rel="stylesheet" href="style.css">
 <!-- ADSENSE : renseigne ADSENSE_CLIENT dans core.py -->
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de choix puis-je mettre ?", "acceptedAnswer": {"@type": "Answer", "text": "Autant que tu veux, mais au-delà de 30 environ les textes deviennent petits."}}, {"@type": "Question", "name": "Puis-je retirer le gagnant ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, coche « Retirer le choix gagnant » : il disparaît de la liste après chaque tour."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://outils-malins-2syg.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Roue de la fortune", "item": "https://outils-malins-2syg.netlify.app/roue-de-la-fortune.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment marche le mode « Il n'en restera qu'un » ?", "acceptedAnswer": {"@type": "Answer", "text": "À chaque tour, le choix sur lequel la roue s'arrête est éliminé. La roue se redessine sans lui, et le dernier choix restant est le survivant."}}, {"@type": "Question", "name": "Comment créer des roues liées ?", "acceptedAnswer": {"@type": "Answer", "text": "Passe en mode Roues liées, puis appuie sur « + roue liée » à côté d'un choix : une nouvelle roue est créée pour ce choix, et tu peux la remplir."}}, {"@type": "Question", "name": "Mes roues sont-elles sauvegardées ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, dans ton navigateur, sur cet appareil. Elles ne sont envoyées nulle part."}}, {"@type": "Question", "name": "Puis-je l'afficher en grand ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, avec le bouton « Plein écran », pratique pour une soirée ou en classe."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://outils-malins-2syg.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Roue de la fortune", "item": "https://outils-malins-2syg.netlify.app/roue-de-la-fortune.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
-    <nav class="nav" aria-label="Catégories"><a href="index.html#calculs">Calculs</a><a href="index.html#dates">Dates et temps</a><a href="index.html#texte">Texte</a><a href="index.html#hasard">Hasard et jeux</a><a href="index.html#generateurs">Générateurs</a></nav>
+    <nav class="nav" aria-label="Catégories"><a class="hot" href="roue-de-la-fortune.html">🎡 Roue</a><a href="index.html#calculs">Calculs</a><a href="index.html#dates">Dates et temps</a><a href="index.html#texte">Texte</a><a href="index.html#hasard">Hasard et jeux</a><a href="index.html#generateurs">Générateurs</a></nav>
   </div>
 </header>
 <main id="contenu" class="wrap">
@@ -34,35 +34,59 @@
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="index.html#hasard">Hasard et jeux</a><span>›</span><span>Roue de la fortune</span></nav>
 <section class="tool-head">
   <span class="badge"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M6 12c0-1.7.7-3.2 1.8-4.2" /><circle cx="12" cy="12" r="2" /><path d="M18 12c0 1.7-.7 3.2-1.8 4.2" /></svg></span>
-  <div><h1>Roue de la fortune</h1><p class="lead">Écris tes choix, un par ligne, puis fais tourner la roue. Parfait pour décider qui commence, quoi manger ou qui gagne.</p></div>
+  <div><h1>Roue de la fortune</h1><p class="lead">Trois façons de laisser le hasard décider : la roue classique, l'élimination jusqu'au dernier survivant, et les roues liées qui s'enchaînent.</p></div>
 </section>
 <section class="card tool">
+<div class="seg" id="modes" role="tablist">
+  <button class="on" data-m="classic">🎯 Classique</button>
+  <button data-m="elim">💀 Il n'en restera qu'un</button>
+  <button data-m="chain">🔗 Roues liées</button>
+</div>
+<p class="hint mode-help" id="help"></p>
 <div class="wheel-wrap">
-  <div class="wheel-box"><canvas id="w" width="640" height="640" aria-label="Roue de la fortune"></canvas><span class="wheel-ptr" aria-hidden="true"></span>
-    <button class="wheel-btn" id="spin">Tourner</button></div>
+  <div class="wheel-col">
+    <div class="wheel-box"><canvas id="w" width="640" height="640" aria-label="Roue"></canvas><canvas id="fx" width="640" height="640" aria-hidden="true"></canvas><span class="wheel-ptr" aria-hidden="true"></span>
+      <button class="wheel-btn" id="spin">Tourner</button></div>
+    <div class="chain-path" id="path" hidden></div>
+    <p class="big center" id="res" aria-live="polite"></p>
+    <div class="btns center"><button class="chip" id="fs" type="button">⛶ Plein écran</button></div>
+  </div>
   <div class="wheel-side">
-    <label>Choix (un par ligne)<textarea id="items" rows="9">Pizza
-Sushis
-Burger
-Tacos
-Crêpes
-Pâtes</textarea></label>
-    <label class="check"><input id="rm" type="checkbox"> Retirer le choix gagnant après chaque tour</label>
+    <div data-p="list">
+      <label>Choix (un par ligne)<textarea id="items" rows="9"></textarea></label>
+      <div class="btns"><button class="chip" id="shuffle" type="button">🔀 Mélanger</button><button class="chip" id="clear" type="button">Vider</button></div>
+    </div>
+    <div data-p="elim" hidden>
+      <p class="elim-left" id="left"></p>
+      <ol class="elim-list" id="out"></ol>
+      <button class="btn small ghost" id="restart" type="button">↺ Recommencer</button>
+    </div>
+    <div data-p="chain" hidden>
+      <label>Partir d'un modèle
+        <select id="preset"><option value="">Choisir…</option><option value="voitures">🚗 Voitures : marque, puis modèle</option><option value="repas">🍔 Repas : type, puis plat</option><option value="soiree">🎉 Soirée : activité, puis détail</option><option value="vide">Roue vide</option></select>
+      </label>
+      <label>Roue à modifier <select id="wsel"></select></label>
+      <label>Nom de cette roue <input id="wname" maxlength="40"></label>
+      <ul class="rows" id="rows"></ul>
+      <div class="btns"><button class="btn small ghost" id="addrow" type="button">+ Ajouter un choix</button><button class="chip" id="back" type="button">↺ Revenir à la première roue</button></div>
+      <p class="hint">Appuie sur « + roue liée » à côté d'un choix pour créer la roue qui s'ouvrira quand il sortira.</p>
+    </div>
   </div>
 </div>
-<p class="big center" id="res" aria-live="polite"></p>
 </section>
 <ul class="trust"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>Gratuit et illimité</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>Rien n'est envoyé ni enregistré</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Marche sur mobile</li></ul>
 <div class="ad-slot"><!-- PUBLICITÉ : emplacement pour une annonce AdSense manuelle --></div>
 <article class="article">
-<h2>Comment utiliser la roue ?</h2>
-<p>Écris tes options dans la zone de texte, une par ligne : prénoms, idées de repas, défis, questions… La roue se met à jour aussitôt. Clique sur « Tourner » : elle ralentit puis s'arrête sur un choix au hasard, indiqué par le triangle.</p>
-<h2>Idées d'utilisation</h2>
-<p>Désigner l'élève qui passe au tableau, choisir un film pour la soirée, faire des défis entre amis ou en stream, choisir le gagnant d'un concours, décider de la corvée de vaisselle…</p>
-<h2>Est-ce vraiment le hasard ?</h2>
-<p>Oui. L'angle d'arrêt est tiré avec le générateur aléatoire sécurisé de ton navigateur, et chaque part a exactement la même taille : chaque choix a donc la même chance de sortir.</p>
+<h2>Les 3 modes de la roue</h2>
+<p><strong>Classique</strong> : écris tes choix, fais tourner, la roue s'arrête sur un résultat au hasard. Parfait pour choisir un film, un resto ou qui commence.</p>
+<p><strong>Il n'en restera qu'un</strong> : à chaque tour, le choix tiré est <strong>éliminé</strong> et la roue se reforme sans lui. On continue jusqu'au dernier survivant. Idéal pour désigner qui fait la vaisselle, faire un classement ou un jeu entre amis.</p>
+<p><strong>Roues liées</strong> : chaque choix peut ouvrir une autre roue. La roue des marques tombe sur Honda ? La roue des modèles Honda apparaît, et ainsi de suite. Le chemin complet s'affiche : Marques → Honda → Civic.</p>
+<h2>Créer ses propres roues liées</h2>
+<p>Dans le mode Roues liées, choisis un modèle (voitures, repas, soirée) ou pars d'une roue vide. Modifie les choix directement, puis appuie sur « + roue liée » à côté d'un choix pour créer sa roue. Tu peux imbriquer autant de niveaux que tu veux. Tes roues sont enregistrées dans ton navigateur : elles seront encore là à ta prochaine visite.</p>
+<h2>Un hasard équitable</h2>
+<p>L'angle d'arrêt est tiré avec le générateur aléatoire sécurisé de ton navigateur, et toutes les parts ont la même taille : chaque choix a exactement la même chance de sortir.</p>
 </article>
-<section class="faq"><h2>Questions fréquentes</h2><details><summary>Combien de choix puis-je mettre ?</summary><p>Autant que tu veux, mais au-delà de 30 environ les textes deviennent petits.</p></details><details><summary>Puis-je retirer le gagnant ?</summary><p>Oui, coche « Retirer le choix gagnant » : il disparaît de la liste après chaque tour.</p></details></section>
+<section class="faq"><h2>Questions fréquentes</h2><details><summary>Comment marche le mode « Il n&#x27;en restera qu&#x27;un » ?</summary><p>À chaque tour, le choix sur lequel la roue s&#x27;arrête est éliminé. La roue se redessine sans lui, et le dernier choix restant est le survivant.</p></details><details><summary>Comment créer des roues liées ?</summary><p>Passe en mode Roues liées, puis appuie sur « + roue liée » à côté d&#x27;un choix : une nouvelle roue est créée pour ce choix, et tu peux la remplir.</p></details><details><summary>Mes roues sont-elles sauvegardées ?</summary><p>Oui, dans ton navigateur, sur cet appareil. Elles ne sont envoyées nulle part.</p></details><details><summary>Puis-je l&#x27;afficher en grand ?</summary><p>Oui, avec le bouton « Plein écran », pratique pour une soirée ou en classe.</p></details></section>
 <section class="related"><h2>Outils similaires</h2><div class="tiles"><a class="tile" href="tirage-au-sort.html" data-q="tirage au sort tire des gagnants ou crée des équipes."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg></span><span class="tile-t"><b>Tirage au sort</b><span>Tire des gagnants ou crée des équipes.</span></span></a><a class="tile" href="pile-ou-face.html" data-q="pile ou face et dés lance une pièce ou des dés virtuels."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></svg></span><span class="tile-t"><b>Pile ou face et dés</b><span>Lance une pièce ou des dés virtuels.</span></span></a><a class="tile" href="calcul-pourcentage.html" data-q="calcul de pourcentage pourcentages, hausses, baisses et réductions."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg></span><span class="tile-t"><b>Calcul de pourcentage</b><span>Pourcentages, hausses, baisses et réductions.</span></span></a><a class="tile" href="regle-de-trois.html" data-q="règle de trois trouve la valeur manquante d&#x27;une proportion."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1" /><line x1="5" x2="19" y1="12" y2="12" /><circle cx="12" cy="18" r="1" /></svg></span><span class="tile-t"><b>Règle de trois</b><span>Trouve la valeur manquante d'une proportion.</span></span></a><a class="tile" href="calcul-tva.html" data-q="calcul de tva passe du ht au ttc et inversement."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /><path d="M8 12h5" /></svg></span><span class="tile-t"><b>Calcul de TVA</b><span>Passe du HT au TTC et inversement.</span></span></a><a class="tile" href="calcul-moyenne.html" data-q="calcul de moyenne ta moyenne scolaire avec coefficients."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="tile-t"><b>Calcul de moyenne</b><span>Ta moyenne scolaire avec coefficients.</span></span></a></div></section>
 </main>
 <footer class="foot">
@@ -70,7 +94,7 @@ Pâtes</textarea></label>
     <div class="foot-top">
       <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
         <p>Des outils en ligne gratuits, simples et respectueux de ta vie privée. Tout fonctionne dans ton navigateur.</p></div>
-      <div class="foot-cols"><div><h3>Calculs</h3><a href="calcul-pourcentage.html">Calcul de pourcentage</a><a href="regle-de-trois.html">Règle de trois</a><a href="calcul-tva.html">Calcul de TVA</a><a href="calcul-moyenne.html">Calcul de moyenne</a><a href="calcul-imc.html">Calcul d'IMC</a><a href="convertisseur-unites.html">Convertisseur d'unités</a></div><div><h3>Dates et temps</h3><a href="calcul-age.html">Calcul d'âge</a><a href="jours-entre-deux-dates.html">Jours entre deux dates</a><a href="compte-a-rebours.html">Compte à rebours</a><a href="minuteur-chronometre.html">Minuteur et chronomètre</a></div><div><h3>Texte</h3><a href="compteur-de-mots.html">Compteur de mots</a><a href="majuscules-minuscules.html">Majuscules / minuscules</a><a href="nombre-en-lettres.html">Nombre en lettres</a><a href="chiffres-romains.html">Chiffres romains</a></div><div><h3>Hasard et jeux</h3><a href="tirage-au-sort.html">Tirage au sort</a><a href="roue-de-la-fortune.html">Roue de la fortune</a><a href="pile-ou-face.html">Pile ou face et dés</a></div><div><h3>Générateurs</h3><a href="generateur-pseudo.html">Générateur de pseudo</a><a href="generateur-mot-de-passe.html">Générateur de mot de passe</a><a href="generateur-qr-code.html">Générateur de QR code</a></div></div>
+      <div class="foot-cols"><div><h3>Calculs</h3><a href="calcul-pourcentage.html">Calcul de pourcentage</a><a href="regle-de-trois.html">Règle de trois</a><a href="calcul-tva.html">Calcul de TVA</a><a href="calcul-moyenne.html">Calcul de moyenne</a><a href="calcul-imc.html">Calcul d'IMC</a><a href="convertisseur-unites.html">Convertisseur d'unités</a></div><div><h3>Dates et temps</h3><a href="calcul-age.html">Calcul d'âge</a><a href="jours-entre-deux-dates.html">Jours entre deux dates</a><a href="compte-a-rebours.html">Compte à rebours</a><a href="minuteur-chronometre.html">Minuteur et chronomètre</a></div><div><h3>Texte</h3><a href="compteur-de-mots.html">Compteur de mots</a><a href="majuscules-minuscules.html">Majuscules / minuscules</a><a href="nombre-en-lettres.html">Nombre en lettres</a><a href="chiffres-romains.html">Chiffres romains</a></div><div><h3>Hasard et jeux</h3><a href="roue-de-la-fortune.html">Roue de la fortune</a><a href="tirage-au-sort.html">Tirage au sort</a><a href="pile-ou-face.html">Pile ou face et dés</a></div><div><h3>Générateurs</h3><a href="generateur-pseudo.html">Générateur de pseudo</a><a href="generateur-mot-de-passe.html">Générateur de mot de passe</a><a href="generateur-qr-code.html">Générateur de QR code</a></div></div>
     </div>
     <div class="foot-bot">
       <span>© Outils Malins</span>
@@ -79,24 +103,103 @@ Pâtes</textarea></label>
   </div>
 </footer>
 <script>
-const $=id=>document.getElementById(id),cv=$("w"),ctx=cv.getContext("2d");
+{
+const $=id=>document.getElementById(id),cv=$("w"),ctx=cv.getContext("2d"),fx=$("fx"),fctx=fx.getContext("2d");
 const COL=["#1f6b57","#e8743b","#2f8f9d","#f2b33d","#6c5fa7","#d1495b","#4c9a2a","#3b6fb6"];
-let rot=0,spinning=false;const items=()=>$("items").value.split("\n").map(s=>s.trim()).filter(Boolean);
-function draw(){const L=items(),n=L.length,R=cv.width/2;ctx.clearRect(0,0,cv.width,cv.height);
- if(!n){ctx.fillStyle="#ccc";ctx.beginPath();ctx.arc(R,R,R-4,0,7);ctx.fill();return;}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tree(rootName,map){const d={root:"r",wheels:{r:{name:rootName,items:[]}}};let n=0;
+ for(const[k,vals]of Object.entries(map)){const id="w"+(n++);d.wheels.r.items.push({t:k,l:id});d.wheels[id]={name:k,items:vals.map(t=>({t}))};}return d;}
+const PRESETS={
+ voitures:()=>tree("Marques",{"Honda":["Civic","Jazz","CR-V","HR-V","ZR-V"],"Toyota":["Yaris","Corolla","C-HR","RAV4","Aygo X"],"Peugeot":["208","308","2008","3008","5008"],"Renault":["Clio","Mégane","Captur","Austral","Twingo"],"BMW":["Série 1","Série 3","X1","X3","i4"],"Tesla":["Model 3","Model Y","Model S","Model X"]}),
+ repas:()=>tree("Type de repas",{"Fast-food":["McDo","Burger King","KFC","Five Guys","Quick"],"Italien":["Pizza","Pâtes carbo","Lasagnes","Risotto"],"Asiatique":["Sushis","Ramen","Pad thaï","Bo bun"],"Fait maison":["Croque-monsieur","Omelette","Crêpes","Raclette"]}),
+ soiree:()=>tree("Activité",{"Film":["Action","Comédie","Horreur","Animation"],"Jeu vidéo":["Mario Kart","Fortnite","EA FC","Minecraft"],"Jeu de société":["Uno","Loup-garou","Monopoly","Time's Up"],"Sortie":["Bowling","Cinéma","Laser game","Escape game"]}),
+ vide:()=>({root:"r",wheels:{r:{name:"Ma roue",items:[{t:""},{t:""}]}}})
+};
+const HELP={classic:"Écris tes choix, puis fais tourner la roue.",elim:"À chaque tour, le choix tiré est éliminé. Le dernier qui reste a gagné… ou perdu !",chain:"Chaque choix peut ouvrir une autre roue : la marque, puis le modèle, et ainsi de suite."};
+let mode="classic",rot=0,spinning=false,gen=0;
+let list=store.get("roue.list",["Léo","Inès","Nathan","Sarah","Yanis","Camille"]);
+let chain=store.get("roue.chain",null);if(!chain||!chain.wheels||!chain.wheels[chain.root])chain=PRESETS.voitures();
+let work=[],out=[],cur=chain.root,path=[],done=false,wsel=chain.root;
+const save=()=>{store.set("roue.list",list);store.set("roue.chain",chain);};
+const W=()=>chain.wheels[cur];
+function labels(){if(mode==="classic")return list;if(mode==="elim")return work;return W().items.map(i=>(i.t||"…")+(i.l&&chain.wheels[i.l]?" ▸":""));}
+function draw(){const L=labels(),n=L.length,R=cv.width/2;ctx.clearRect(0,0,cv.width,cv.height);
+ if(!n){ctx.fillStyle="#d9d6cf";ctx.beginPath();ctx.arc(R,R,R-4,0,7);ctx.fill();ctx.fillStyle="#5a6662";ctx.font="700 30px Inter,system-ui,sans-serif";ctx.textAlign="center";ctx.fillText("Ajoute des choix",R,R+140);return;}
  const a=2*Math.PI/n;L.forEach((t,i)=>{const s=rot+i*a-Math.PI/2;ctx.beginPath();ctx.moveTo(R,R);ctx.arc(R,R,R-4,s,s+a);ctx.closePath();
-  ctx.fillStyle=n>1&&i===n-1&&i%COL.length===0?COL[1]:COL[i%COL.length];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle=n>1&&i===n-1&&i%COL.length===0?COL[1]:COL[i%COL.length];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=n>40?1:3;ctx.stroke();
   ctx.save();ctx.translate(R,R);ctx.rotate(s+a/2);ctx.fillStyle="#fff";ctx.textAlign="right";ctx.textBaseline="middle";
-  const fs=Math.max(14,Math.min(34,260/n+10));ctx.font=`700 ${fs}px Inter,system-ui,sans-serif`;let txt=t;while(ctx.measureText(txt).width>R-90&&txt.length>2)txt=txt.slice(0,-2)+"…";ctx.fillText(txt,R-28,0);ctx.restore();});}
+  const fs=Math.max(12,Math.min(34,260/n+10));ctx.font=`700 ${fs}px Inter,system-ui,sans-serif`;let txt=t;while(ctx.measureText(txt).width>R-90&&txt.length>2)txt=txt.slice(0,-2)+"…";ctx.fillText(txt,R-28,0);ctx.restore();});}
 function rnd(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296;}
-$("spin").onclick=()=>{const L=items();if(spinning||L.length<2){if(L.length<2)$("res").textContent="Ajoute au moins deux choix.";return;}
- spinning=true;$("res").textContent="";const start=rot,delta=2*Math.PI*(6+rnd()*4)+rnd()*2*Math.PI,dur=4800,t0=performance.now();
- const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
- function step(t){const k=red?1:Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);rot=start+delta*e;draw();
-  if(k<1)requestAnimationFrame(step);else{spinning=false;const n=L.length,a=2*Math.PI/n,ang=((-rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI),i=Math.floor(ang/a)%n;
-   $("res").textContent="🎉 "+L[i];if($("rm").checked){const all=$("items").value.split("\n");const j=all.findIndex(x=>x.trim()===L[i]);all.splice(j,1);$("items").value=all.join("\n");rot=0;setTimeout(draw,1200);}}}
- requestAnimationFrame(step);};
-$("items").oninput=draw;document.fonts&&document.fonts.ready.then(draw);draw();
+function confetti(){if(reduced)return;const P=Array.from({length:110},()=>({x:320,y:320,vx:(rnd()-.5)*22,vy:-rnd()*20-6,r:6+rnd()*8,c:COL[Math.floor(rnd()*COL.length)],a:rnd()*6}));const t0=performance.now();
+ (function f(t){const k=(t-t0)/1600;fctx.clearRect(0,0,640,640);if(k>=1)return;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.7;p.a+=.2;fctx.save();fctx.globalAlpha=1-k;fctx.translate(p.x,p.y);fctx.rotate(p.a);fctx.fillStyle=p.c;fctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);fctx.restore();});requestAnimationFrame(f);})(t0);}
+function pop(){if(!reduced&&cv.animate)cv.animate([{transform:"scale(.55) rotate(-120deg)",opacity:0},{transform:"none",opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.2,1)"});}
+const setRes=h=>{$("res").innerHTML=h;};
+function spin(){if(spinning)return;
+ if(mode==="chain"&&done){cur=chain.root;path=[];done=false;rot=0;draw();renderPath();}
+ if(mode==="elim"&&work.length===1){resetElim();draw();}
+ const L=labels();
+ if(mode==="chain"&&L.length===1){land(0);return;}
+ if(L.length<2){setRes(mode==="chain"?"Ajoute au moins deux choix dans cette roue.":"Ajoute au moins deux choix.");return;}
+ spinning=true;setRes("");const g=gen,start=rot,delta=2*Math.PI*(6+rnd()*4)+rnd()*2*Math.PI,dur=reduced?0:4600,t0=performance.now();
+ (function step(t){if(g!==gen)return;const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4);rot=start+delta*e;draw();
+  if(k<1){requestAnimationFrame(step);return;}
+  const n=L.length,a=2*Math.PI/n,ang=((-rot)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);land(Math.floor(ang/a)%n);})(t0);}
+function land(i){
+ if(mode==="classic"){spinning=false;setRes("🎉 "+esc(list[i]));confetti();return;}
+ if(mode==="elim"){const name=work[i];setRes("💀 "+esc(name)+" est éliminé !");out.push(name);renderElim();
+  const g=gen;setTimeout(()=>{if(g!==gen)return;work.splice(i,1);rot=0;draw();pop();spinning=false;
+   if(work.length===1){setRes("🏆 "+esc(work[0])+" est le dernier survivant !");confetti();}else setRes(`Encore ${work.length} en jeu : tourne !`);renderElim();},1100);return;}
+ const it=W().items[i];path.push(it.t||"…");renderPath();
+ const next=it.l&&chain.wheels[it.l];
+ if(next&&next.items.length){spinning=true;setRes(esc(it.t)+" ! On passe à la roue « "+esc(next.name)+" »…");
+  const g=gen;setTimeout(()=>{if(g!==gen)return;cur=it.l;rot=0;draw();pop();renderPath();setRes("Tourne la roue « "+esc(next.name)+" »");spinning=false;},1200);}
+ else{done=true;spinning=false;setRes("🎉 "+path.map(esc).join(" › "));confetti();renderPath();}}
+function renderPath(){const el=$("path");el.hidden=mode!=="chain";if(el.hidden)return;
+ const chips=[`<span class="root">${esc(chain.wheels[chain.root].name)}</span>`].concat(path.map(p=>`<span>${esc(p)}</span>`));if(!done)chips.push(`<span class="q">?</span>`);
+ el.innerHTML=chips.join('<i aria-hidden="true">→</i>');}
+function resetElim(){work=list.filter(s=>s.trim());out=[];renderElim();}
+function renderElim(){$("left").textContent=work.length>1?`${work.length} encore en jeu`:work.length===1?"Partie terminée":"Ajoute au moins deux choix dans la liste.";
+ $("out").innerHTML=out.map(x=>`<li>${esc(x)}</li>`).join("");}
+function reachable(){const seen=[],q=[[chain.root,0]];const vis=new Set();while(q.length){const[id,d]=q.shift();if(vis.has(id)||!chain.wheels[id])continue;vis.add(id);seen.push([id,d]);chain.wheels[id].items.forEach(it=>{if(it.l)q.push([it.l,d+1]);});}return seen;}
+function order(){const res=[],vis=new Set();(function go(id,d){if(vis.has(id)||!chain.wheels[id])return;vis.add(id);res.push([id,d]);chain.wheels[id].items.forEach(it=>it.l&&go(it.l,d+1));})(chain.root,0);return res;}
+function gc(){const keep=new Set(reachable().map(x=>x[0]));for(const id of Object.keys(chain.wheels))if(!keep.has(id))delete chain.wheels[id];
+ for(const w of Object.values(chain.wheels))w.items.forEach(it=>{if(it.l&&!chain.wheels[it.l])delete it.l;});if(!chain.wheels[wsel])wsel=chain.root;if(!chain.wheels[cur]){cur=chain.root;path=[];done=false;}}
+function renderEditor(){renderSel();
+ const w=chain.wheels[wsel];$("wname").value=w.name;
+ $("rows").innerHTML=w.items.map((it,i)=>{const c=it.l&&chain.wheels[it.l];return `<li><input data-i="${i}" value="${esc(it.t)}" placeholder="Choix ${i+1}" aria-label="Choix ${i+1}"><button class="lk${c?" on":""}" data-i="${i}" type="button">${c?"→ "+esc(c.name)+" ("+c.items.length+")":"+ roue liée"}</button><button class="del" data-i="${i}" type="button" aria-label="Supprimer">✕</button></li>`;}).join("");}
+function changed(){save();if(mode==="chain"){if(!chain.wheels[cur])cur=chain.root;draw();}}
+$("rows").addEventListener("input",e=>{const i=e.target.dataset.i;if(e.target.tagName!=="INPUT")return;chain.wheels[wsel].items[i].t=e.target.value;changed();});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const w=chain.wheels[wsel],i=+b.dataset.i,it=w.items[i];
+ if(b.classList.contains("del")){w.items.splice(i,1);gc();cur=chain.root;path=[];done=false;rot=0;renderPath();renderEditor();changed();return;}
+ if(!it.l||!chain.wheels[it.l]){const id="w"+Date.now().toString(36)+Math.floor(rnd()*1e4);chain.wheels[id]={name:it.t||"Nouvelle roue",items:[{t:""},{t:""}]};it.l=id;}
+ wsel=it.l;renderEditor();changed();const f=$("rows").querySelector("input");f&&f.focus();});
+$("addrow").onclick=()=>{chain.wheels[wsel].items.push({t:""});renderEditor();changed();const ins=$("rows").querySelectorAll("input");ins[ins.length-1].focus();};
+function renderSel(){const o=order();$("wsel").innerHTML=o.map(([id,d])=>`<option value="${id}">${"\u2003".repeat(d)}${d?"↳ ":""}${esc(chain.wheels[id].name||"Sans nom")}</option>`).join("");$("wsel").value=wsel;}
+$("wname").oninput=()=>{chain.wheels[wsel].name=$("wname").value;changed();renderPath();renderSel();};
+$("wsel").onchange=()=>{wsel=$("wsel").value;renderEditor();};
+$("preset").onchange=()=>{const p=$("preset").value;if(!p)return;chain=PRESETS[p]();cur=wsel=chain.root;path=[];done=false;rot=0;$("preset").value="";save();renderEditor();renderPath();setRes("");draw();pop();};
+$("back").onclick=()=>{cur=chain.root;path=[];done=false;rot=0;renderPath();setRes("");draw();pop();};
+$("items").value=list.join("\n");
+$("items").oninput=()=>{list=$("items").value.split("\n").map(s=>s.trim()).filter(Boolean);save();if(mode==="elim")resetElim();draw();};
+$("shuffle").onclick=()=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[list[i],list[j]]=[list[j],list[i]];}$("items").value=list.join("\n");save();if(mode==="elim")resetElim();draw();};
+$("clear").onclick=()=>{list=[];$("items").value="";save();if(mode==="elim")resetElim();draw();$("items").focus();};
+$("restart").onclick=()=>{resetElim();rot=0;setRes("");draw();pop();};
+const HASH={classic:"",elim:"elimination",chain:"roues-liees"};
+function setMode(m,push){gen++;spinning=false;mode=m;document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ document.querySelectorAll(".wheel-side [data-p]").forEach(p=>p.hidden=!(p.dataset.p===m||(p.dataset.p==="list"&&m!=="chain")));
+ $("help").textContent=HELP[m];rot=0;setRes("");if(m==="elim")resetElim();if(m==="chain"){cur=chain.root;path=[];done=false;renderEditor();}renderPath();draw();
+ if(push!==false){try{history.replaceState(null,"",HASH[m]?"#"+HASH[m]:location.pathname+location.search);}catch(e){}}}
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$("spin").onclick=spin;
+document.addEventListener("keydown",e=>{if((e.code==="Space"||e.key==="Enter")&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();spin();}});
+$("fs").onclick=()=>{const t=document.querySelector(".tool");if(document.fullscreenElement)document.exitFullscreen();else if(t.requestFullscreen)t.requestFullscreen().catch(()=>{});};
+const fromHash=()=>{const h=location.hash.slice(1);return h==="elimination"?"elim":h==="roues-liees"?"chain":"classic";};
+addEventListener("hashchange",()=>setMode(fromHash(),false));
+setMode(fromHash(),false);document.fonts&&document.fonts.ready.then(draw);
+window.__roue={get rot(){return rot;},set rot(v){rot=v;},draw,land,setMode,state:()=>({mode,work,out,cur,path,done,chain})};
+}
 </script>
 </body>
 </html>

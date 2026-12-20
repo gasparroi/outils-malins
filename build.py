@@ -9,12 +9,13 @@ modifie le haut du fichier core.py, puis relance cette commande.
 Fichiers :
   core.py        réglages, liste des outils, gabarit commun
   outils_1.py    les 10 premiers outils
-  outils_2.py    les 10 outils suivants
+  outils_2.py    les outils suivants
+  roue.py        la roue de la fortune (3 modes)
   pages_site.py  accueil, à propos, contact, 404, pages légales
   assets/        style, police, icônes, bibliothèque QR code
 """
 import os, shutil
-import outils_1, outils_2, pages_site  # noqa: F401  (chaque fichier ajoute ses pages)
+import outils_1, outils_2, roue, pages_site  # noqa: F401  (chaque fichier ajoute ses pages)
 from core import pages, TOOLS, SITE_URL, ADSENSE_CLIENT, HERE
 
 OUT = os.path.join(HERE, "site")
