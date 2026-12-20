@@ -43,7 +43,7 @@ Des outils gratuits que tout le monde devrait connaître 🤯 Moyenne, chèque, 
 
 # 3 vidéos par outil
 
-Fichiers : `tiktok-pseudo.mp4` (13 s, voix intégrée), `tiktok-debats.mp4` (11 s, voix intégrée), `tiktok-wifi.mp4` (16 s).
+Fichiers : `tiktok-pseudo.mp4` (13 s, voix intégrée), `tiktok-debats.mp4` (11 s, voix intégrée), `tiktok-wifi.mp4` (13 s, voix intégrée).
 Sous-titres intégrés, sans voix. Génère la voix sur ElevenLabs avec le texte ci-dessous et envoie le MP3 à Claude,
 qui cale les scènes dessus (comme pour la première vidéo).
 

@@ -55,11 +55,11 @@ const V={
   {d:3.5,k:"cta",t:"Roue · pile ou face · dés · tirage au sort"}],
   img:[...range("rq",66),...range("pf",36),"pfres"]},
  wifi:{chips:["QR code","Wi-Fi","Gratuit"],S:[
-  {d:2.8,k:"hook",h:`Tes invités te demandent ${W("encore")} le code Wi-Fi ? 🙄`,p:""},
-  {d:3.6,k:"phone",h:`Crée un ${W("QR code")} Wi-Fi 📶`,p:"nom du réseau + mot de passe",f:step(["qr0","qr1","qr2","qr3"],.7,.3)},
-  {d:3.2,k:"card",h:`Imprime&#8209;le, pose&#8209;le sur le ${W("frigo")} 🧲`,p:""},
-  {d:2.6,k:"scan",h:`Ils ${W("scannent")}, ils sont connectés ✅`,p:"sans rien taper"},
-  {d:3.6,k:"cta",t:"QR code gratuit · n'expire jamais"}],
+  {d:2.55,k:"hook",h:`Tes invités te demandent ${W("encore")} le code Wi-Fi ? 🙄`,p:""},
+  {d:3.1,k:"phone",h:`Crée un ${W("QR code")} Wi-Fi 📶`,p:"nom du réseau + mot de passe",f:step(["qr0","qr1","qr2","qr3"],.65,.25)},
+  {d:2.2,k:"card",h:`Imprime&#8209;le, pose&#8209;le sur le ${W("frigo")} 🧲`,p:""},
+  {d:2.0,k:"scan",h:`Ils ${W("scannent")}, ils sont connectés ✅`,p:"sans rien taper"},
+  {d:3.55,k:"cta",t:"QR code gratuit · n'expire jamais"}],
   img:["qr0","qr1","qr2","qr3","qrcard"]}
 };
 const v=V[new URLSearchParams(location.search).get("v")||"pseudo"],S=v.S;
@@ -87,8 +87,8 @@ window.render=function(t){let i=0,a=0;while(i<S.length-1&&t>=a+S[i].d){a+=S[i].d
  if(s.k==="hook"){el.querySelectorAll(".chips span").forEach((c,j)=>{const k=back((lt-.15-j*.08)/.3);c.style.transform=`scale(${Math.max(0,k)})`;c.style.display="inline-block";});}
  const pop=el.querySelector(".pop");if(pop){const k=back((lt-s.pop[1])/.3);pop.style.transform=`translateX(-50%) scale(${Math.max(0,k)})`;}
  const card=el.querySelector(".card");if(card){const k=s.k==="card"?back(lt/.45):1;card.style.transform=`rotate(${s.k==="card"?(1-k)*-12:0}deg) scale(${s.k==="card"?.6+.4*k:1})`;}
- const sc=el.querySelector(".scan");if(sc){const y=card.offsetTop+66+((Math.sin(lt*3.2-1.5)+1)/2)*440;sc.style.top=y+"px";sc.style.opacity=lt<1.4?1:0;
-  const ok=el.querySelector(".ok"),k=back((lt-1.3)/.3);ok.style.transform=`translateX(-50%) scale(${Math.max(0,k)})`;}
+ const sc=el.querySelector(".scan");if(sc){const y=card.offsetTop+66+((Math.sin(lt*3.2-1.5)+1)/2)*440;sc.style.top=y+"px";sc.style.opacity=lt<1.0?1:0;
+  const ok=el.querySelector(".ok"),k=back((lt-.95)/.3);ok.style.transform=`translateX(-50%) scale(${Math.max(0,k)})`;}
  if(s.k==="cta"){el.querySelectorAll(".cta>*").forEach((c,j)=>{const k=ease((lt-j*.12)/.4);c.style.opacity=k;c.style.transform=`translateY(${(1-k)*60}px)`;});}
 };
 </script></body></html>
