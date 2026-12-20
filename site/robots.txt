@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://outils-malins.netlify.app/sitemap.xml
+Sitemap: https://outils-malins-2syg.netlify.app/sitemap.xml

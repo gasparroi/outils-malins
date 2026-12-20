@@ -3,7 +3,7 @@ import html, json, os, re
 
 # ============================================================ RÉGLAGES À MODIFIER
 SITE_NAME = "Outils Malins"
-SITE_URL = "https://outils-malins.netlify.app"  # <- ton adresse (ou ton nom de domaine plus tard)
+SITE_URL = "https://outils-malins-2syg.netlify.app"  # <- ton adresse (ou ton nom de domaine plus tard)
 CONTACT_EMAIL = "contact@ton-site.fr"            # <- ton e-mail de contact
 ADSENSE_CLIENT = ""                              # <- ton code AdSense, ex. "ca-pub-1234567890123456"
 # =================================================================================
