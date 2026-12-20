@@ -6,6 +6,7 @@ SITE_NAME = "Outils Malins"
 SITE_URL = "https://outils-malins-2syg.netlify.app"  # <- ton adresse (ou ton nom de domaine plus tard)
 CONTACT_EMAIL = "contact@ton-site.fr"            # <- ton e-mail de contact
 ADSENSE_CLIENT = ""                              # <- ton code AdSense, ex. "ca-pub-1234567890123456"
+GOOGLE_VERIFICATION = ""                         # <- code de vérification Google Search Console (content="...")
 # =================================================================================
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -85,6 +86,7 @@ def layout(slug, title, desc, body, script="", faq=None, head_extra="", crumbs=N
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
            if ADSENSE_CLIENT else "<!-- ADSENSE : renseigne ADSENSE_CLIENT dans core.py -->")
+    gsc = f'<meta name="google-site-verification" content="{html.escape(GOOGLE_VERIFICATION)}">\n' if GOOGLE_VERIFICATION and slug == "index" else ""
     search_meta = ('<meta name="claude:search" content="Site français d\'outils en ligne gratuits : calculs, dates, texte, hasard et générateurs, vingt outils en tout. '
                    'Accueil à fond clair avec une recherche, des tuiles vertes à icônes rangées par catégorie, et une page par outil.">' if slug == "index" else "")
     foot_cols = "".join(
@@ -106,7 +108,7 @@ def layout(slug, title, desc, body, script="", faq=None, head_extra="", crumbs=N
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#1f6b57">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+{gsc}<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 {ads}
