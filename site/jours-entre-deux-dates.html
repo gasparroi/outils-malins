@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculer le nombre de jours entre deux dates (et les jours ouvrés)</title>
+
+<meta name="description" content="Calcule le nombre de jours, de semaines et de mois entre deux dates, ainsi que les jours ouvrés (hors week-ends et jours fériés français). Gratuit.">
+<link rel="canonical" href="https://outils-malins.netlify.app/jours-entre-deux-dates.html">
+<meta property="og:site_name" content="Outils Malins">
+<meta property="og:title" content="Calculer le nombre de jours entre deux dates (et les jours ouvrés)">
+<meta property="og:description" content="Calcule le nombre de jours, de semaines et de mois entre deux dates, ainsi que les jours ouvrés (hors week-ends et jours fériés français). Gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://outils-malins.netlify.app/jours-entre-deux-dates.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1f6b57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE : renseigne ADSENSE_CLIENT dans core.py -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Les jours fériés d'Alsace-Moselle sont-ils comptés ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, l'outil utilise les 11 jours fériés nationaux. En Alsace-Moselle, le Vendredi saint et le 26 décembre sont aussi fériés."}}, {"@type": "Question", "name": "Puis-je mettre une date de fin avant la date de début ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, l'outil inverse automatiquement les deux dates."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://outils-malins.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Jours entre deux dates", "item": "https://outils-malins.netlify.app/jours-entre-deux-dates.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+    <nav class="nav" aria-label="Catégories"><a href="index.html#calculs">Calculs</a><a href="index.html#dates">Dates et temps</a><a href="index.html#texte">Texte</a><a href="index.html#hasard">Hasard et jeux</a><a href="index.html#generateurs">Générateurs</a></nav>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="index.html#dates">Dates et temps</a><span>›</span><span>Jours entre deux dates</span></nav>
+<section class="tool-head">
+  <span class="badge"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M16 2v3" /><path d="M3 9h18" /><path d="M8 2v3" /><path d="M17 13h-6" /><path d="M13 17H7" /><path d="M7 13h.01" /><path d="M17 17h.01" /></svg></span>
+  <div><h1>Nombre de jours entre deux dates</h1><p class="lead">Choisis deux dates : tu obtiens le nombre de jours, de semaines, de mois et de jours ouvrés entre elles.</p></div>
+</section>
+<section class="card tool">
+<div class="row">
+  <label>Date de début <input id="a" type="date"></label>
+  <label>Date de fin <input id="z" type="date"></label>
+  <label class="check"><input id="inc" type="checkbox"> Compter le dernier jour</label>
+</div>
+<div id="out"><p class="hint">Choisis deux dates.</p></div>
+</section>
+<ul class="trust"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>Gratuit et illimité</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>Rien n'est envoyé ni enregistré</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Marche sur mobile</li></ul>
+<div class="ad-slot"><!-- PUBLICITÉ : emplacement pour une annonce AdSense manuelle --></div>
+<article class="article">
+<h2>Jours calendaires et jours ouvrés</h2>
+<p>Les <strong>jours calendaires</strong> sont tous les jours du calendrier, week-ends compris. Les <strong>jours ouvrés</strong> sont les jours normalement travaillés : du lundi au vendredi, sans les jours fériés.</p>
+<p>L'outil retire automatiquement les 11 jours fériés de France métropolitaine : 1er janvier, lundi de Pâques, 1er mai, 8 mai, Ascension, lundi de Pentecôte, 14 juillet, 15 août, 1er novembre, 11 novembre et 25 décembre.</p>
+<h2>Faut-il compter le dernier jour ?</h2>
+<p>Par défaut, l'outil calcule l'écart entre les deux dates : du lundi au mercredi, il y a 2 jours. Coche « Compter le dernier jour » si tu veux inclure la date de fin, par exemple pour la durée d'un séjour ou d'un congé (du lundi au mercredi inclus = 3 jours).</p>
+</article>
+<section class="faq"><h2>Questions fréquentes</h2><details><summary>Les jours fériés d&#x27;Alsace-Moselle sont-ils comptés ?</summary><p>Non, l&#x27;outil utilise les 11 jours fériés nationaux. En Alsace-Moselle, le Vendredi saint et le 26 décembre sont aussi fériés.</p></details><details><summary>Puis-je mettre une date de fin avant la date de début ?</summary><p>Oui, l&#x27;outil inverse automatiquement les deux dates.</p></details></section>
+<section class="related"><h2>Outils similaires</h2><div class="tiles"><a class="tile" href="calcul-age.html" data-q="calcul d&#x27;âge ton âge exact en années, mois et jours."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /><path d="M2 21h20" /><path d="M7 8v3" /><path d="M12 8v3" /><path d="M17 8v3" /><path d="M7 4h.01" /><path d="M12 4h.01" /><path d="M17 4h.01" /></svg></span><span class="tile-t"><b>Calcul d'âge</b><span>Ton âge exact en années, mois et jours.</span></span></a><a class="tile" href="compte-a-rebours.html" data-q="compte à rebours combien de jours avant noël ou ta date."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg></span><span class="tile-t"><b>Compte à rebours</b><span>Combien de jours avant Noël ou ta date.</span></span></a><a class="tile" href="minuteur-chronometre.html" data-q="minuteur et chronomètre minuteur avec alarme et chrono avec tours."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg></span><span class="tile-t"><b>Minuteur et chronomètre</b><span>Minuteur avec alarme et chrono avec tours.</span></span></a><a class="tile" href="calcul-pourcentage.html" data-q="calcul de pourcentage pourcentages, hausses, baisses et réductions."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg></span><span class="tile-t"><b>Calcul de pourcentage</b><span>Pourcentages, hausses, baisses et réductions.</span></span></a><a class="tile" href="regle-de-trois.html" data-q="règle de trois trouve la valeur manquante d&#x27;une proportion."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1" /><line x1="5" x2="19" y1="12" y2="12" /><circle cx="12" cy="18" r="1" /></svg></span><span class="tile-t"><b>Règle de trois</b><span>Trouve la valeur manquante d'une proportion.</span></span></a><a class="tile" href="calcul-tva.html" data-q="calcul de tva passe du ht au ttc et inversement."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /><path d="M8 12h5" /></svg></span><span class="tile-t"><b>Calcul de TVA</b><span>Passe du HT au TTC et inversement.</span></span></a></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+        <p>Des outils en ligne gratuits, simples et respectueux de ta vie privée. Tout fonctionne dans ton navigateur.</p></div>
+      <div class="foot-cols"><div><h3>Calculs</h3><a href="calcul-pourcentage.html">Calcul de pourcentage</a><a href="regle-de-trois.html">Règle de trois</a><a href="calcul-tva.html">Calcul de TVA</a><a href="calcul-moyenne.html">Calcul de moyenne</a><a href="calcul-imc.html">Calcul d'IMC</a><a href="convertisseur-unites.html">Convertisseur d'unités</a></div><div><h3>Dates et temps</h3><a href="calcul-age.html">Calcul d'âge</a><a href="jours-entre-deux-dates.html">Jours entre deux dates</a><a href="compte-a-rebours.html">Compte à rebours</a><a href="minuteur-chronometre.html">Minuteur et chronomètre</a></div><div><h3>Texte</h3><a href="compteur-de-mots.html">Compteur de mots</a><a href="majuscules-minuscules.html">Majuscules / minuscules</a><a href="nombre-en-lettres.html">Nombre en lettres</a><a href="chiffres-romains.html">Chiffres romains</a></div><div><h3>Hasard et jeux</h3><a href="tirage-au-sort.html">Tirage au sort</a><a href="roue-de-la-fortune.html">Roue de la fortune</a><a href="pile-ou-face.html">Pile ou face et dés</a></div><div><h3>Générateurs</h3><a href="generateur-pseudo.html">Générateur de pseudo</a><a href="generateur-mot-de-passe.html">Générateur de mot de passe</a><a href="generateur-qr-code.html">Générateur de QR code</a></div></div>
+    </div>
+    <div class="foot-bot">
+      <span>© Outils Malins</span>
+      <span><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da);}
+const HC={};
+function holidays(y){if(HC[y])return HC[y];const e=easter(y),add=n=>{const d=new Date(e);d.setDate(d.getDate()+n);return d;};
+ const L=[new Date(y,0,1),add(1),new Date(y,4,1),new Date(y,4,8),add(39),add(50),new Date(y,6,14),new Date(y,7,15),new Date(y,10,1),new Date(y,10,11),new Date(y,11,25)];
+ return HC[y]=new Set(L.map(d=>d.toDateString()));}
+function up(){
+ if(!$("a").value||!$("z").value)return;
+ let a=parse($("a").value),z=parse($("z").value);if(a>z)[a,z]=[z,a];
+ const inc=$("inc").checked;let days=Math.round((z-a)/864e5)+(inc?1:0);
+ let work=0,we=0,fer=0;const d=new Date(a),end=new Date(z);if(!inc)end.setDate(end.getDate()-1);
+ for(;d<=end;d.setDate(d.getDate()+1)){const w=d.getDay();if(w===0||w===6)we++;else if(holidays(d.getFullYear()).has(d.toDateString()))fer++;else work++;}
+ let months=(z.getFullYear()-a.getFullYear())*12+z.getMonth()-a.getMonth();if(z.getDate()<a.getDate())months--;
+ const f=n=>n.toLocaleString("fr-FR");
+ $("out").innerHTML=`<p class="big">${f(days)} jour${days>1?"s":""}</p>
+ <div class="stats"><div><b>${f(Math.floor(days/7))}</b><span>semaines${days%7?" et "+days%7+" j":""}</span></div><div><b>${f(Math.max(0,months))}</b><span>mois complets</span></div><div><b>${f(work)}</b><span>jours ouvrés</span></div><div><b>${f(we)}</b><span>jours de week-end</span></div><div><b>${f(fer)}</b><span>jours fériés en semaine</span></div></div>`;
+}
+["a","z","inc"].forEach(i=>$(i).oninput=up);
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convertisseur d&#x27;unités en ligne : longueur, masse, volume, température…</title>
+
+<meta name="description" content="Convertis facilement des longueurs, masses, volumes, surfaces, vitesses, températures, durées et tailles de fichiers. Gratuit et instantané.">
+<link rel="canonical" href="https://outils-malins.netlify.app/convertisseur-unites.html">
+<meta property="og:site_name" content="Outils Malins">
+<meta property="og:title" content="Convertisseur d&#x27;unités en ligne : longueur, masse, volume, température…">
+<meta property="og:description" content="Convertis facilement des longueurs, masses, volumes, surfaces, vitesses, températures, durées et tailles de fichiers. Gratuit et instantané.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://outils-malins.netlify.app/convertisseur-unites.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1f6b57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE : renseigne ADSENSE_CLIENT dans core.py -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de centimètres dans un pouce ?", "acceptedAnswer": {"@type": "Answer", "text": "Un pouce mesure exactement 2,54 cm."}}, {"@type": "Question", "name": "Combien de litres dans un mètre cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Un mètre cube contient 1 000 litres."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://outils-malins.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Convertisseur d'unités", "item": "https://outils-malins.netlify.app/convertisseur-unites.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+    <nav class="nav" aria-label="Catégories"><a href="index.html#calculs">Calculs</a><a href="index.html#dates">Dates et temps</a><a href="index.html#texte">Texte</a><a href="index.html#hasard">Hasard et jeux</a><a href="index.html#generateurs">Générateurs</a></nav>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="index.html#calculs">Calculs</a><span>›</span><span>Convertisseur d'unités</span></nav>
+<section class="tool-head">
+  <span class="badge"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg></span>
+  <div><h1>Convertisseur d'unités</h1><p class="lead">Choisis un type de mesure, entre une valeur : la conversion s'affiche aussitôt, avec un tableau vers toutes les autres unités.</p></div>
+</section>
+<section class="card tool">
+<div class="row">
+  <label>Type de mesure <select id="k"></select></label>
+</div>
+<div class="conv">
+  <label>Valeur <input id="v" inputmode="decimal" value="1"></label>
+  <label>De <select id="from"></select></label>
+  <button class="swap" id="sw" aria-label="Inverser les unités" type="button">⇄</button>
+  <label>Vers <select id="to"></select></label>
+</div>
+<p class="big" id="r">—</p>
+<div class="all" id="all"></div>
+</section>
+<ul class="trust"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>Gratuit et illimité</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>Rien n'est envoyé ni enregistré</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Marche sur mobile</li></ul>
+<div class="ad-slot"><!-- PUBLICITÉ : emplacement pour une annonce AdSense manuelle --></div>
+<article class="article">
+<h2>Les unités du système métrique</h2>
+<p>Le système métrique fonctionne par multiples de 10 : 1 kilomètre = 1 000 mètres, 1 mètre = 100 centimètres. Pour les surfaces, c'est par 100 (1 m² = 10 000 cm²), et pour les volumes par 1 000 (1 m³ = 1 000 litres).</p>
+<h2>Unités anglo-saxonnes</h2>
+<p>Un pouce (inch) mesure 2,54 cm, un pied (foot) 30,48 cm, un mile 1,609 km. Une livre (pound) pèse 453,6 g. Utile pour la taille d'un écran (en pouces) ou un trajet aux États-Unis (en miles).</p>
+<h2>Les températures</h2>
+<p>Pour passer des degrés Celsius aux Fahrenheit : °F = °C × 9 ÷ 5 + 32. L'eau gèle à 0 °C (32 °F) et bout à 100 °C (212 °F).</p>
+<h2>Les tailles de fichiers</h2>
+<p>Ce convertisseur utilise les unités binaires de l'informatique : 1 Ko = 1 024 octets, 1 Mo = 1 024 Ko. Les fabricants de disques durs comptent souvent par 1 000, ce qui explique qu'un disque de 1 To affiche environ 931 Go.</p>
+</article>
+<section class="faq"><h2>Questions fréquentes</h2><details><summary>Combien de centimètres dans un pouce ?</summary><p>Un pouce mesure exactement 2,54 cm.</p></details><details><summary>Combien de litres dans un mètre cube ?</summary><p>Un mètre cube contient 1 000 litres.</p></details></section>
+<section class="related"><h2>Outils similaires</h2><div class="tiles"><a class="tile" href="calcul-pourcentage.html" data-q="calcul de pourcentage pourcentages, hausses, baisses et réductions."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg></span><span class="tile-t"><b>Calcul de pourcentage</b><span>Pourcentages, hausses, baisses et réductions.</span></span></a><a class="tile" href="regle-de-trois.html" data-q="règle de trois trouve la valeur manquante d&#x27;une proportion."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1" /><line x1="5" x2="19" y1="12" y2="12" /><circle cx="12" cy="18" r="1" /></svg></span><span class="tile-t"><b>Règle de trois</b><span>Trouve la valeur manquante d'une proportion.</span></span></a><a class="tile" href="calcul-tva.html" data-q="calcul de tva passe du ht au ttc et inversement."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /><path d="M8 12h5" /></svg></span><span class="tile-t"><b>Calcul de TVA</b><span>Passe du HT au TTC et inversement.</span></span></a><a class="tile" href="calcul-moyenne.html" data-q="calcul de moyenne ta moyenne scolaire avec coefficients."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="tile-t"><b>Calcul de moyenne</b><span>Ta moyenne scolaire avec coefficients.</span></span></a><a class="tile" href="calcul-imc.html" data-q="calcul d&#x27;imc ton indice de masse corporelle en un clic."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span><span class="tile-t"><b>Calcul d'IMC</b><span>Ton indice de masse corporelle en un clic.</span></span></a><a class="tile" href="calcul-age.html" data-q="calcul d&#x27;âge ton âge exact en années, mois et jours."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /><path d="M2 21h20" /><path d="M7 8v3" /><path d="M12 8v3" /><path d="M17 8v3" /><path d="M7 4h.01" /><path d="M12 4h.01" /><path d="M17 4h.01" /></svg></span><span class="tile-t"><b>Calcul d'âge</b><span>Ton âge exact en années, mois et jours.</span></span></a></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+        <p>Des outils en ligne gratuits, simples et respectueux de ta vie privée. Tout fonctionne dans ton navigateur.</p></div>
+      <div class="foot-cols"><div><h3>Calculs</h3><a href="calcul-pourcentage.html">Calcul de pourcentage</a><a href="regle-de-trois.html">Règle de trois</a><a href="calcul-tva.html">Calcul de TVA</a><a href="calcul-moyenne.html">Calcul de moyenne</a><a href="calcul-imc.html">Calcul d'IMC</a><a href="convertisseur-unites.html">Convertisseur d'unités</a></div><div><h3>Dates et temps</h3><a href="calcul-age.html">Calcul d'âge</a><a href="jours-entre-deux-dates.html">Jours entre deux dates</a><a href="compte-a-rebours.html">Compte à rebours</a><a href="minuteur-chronometre.html">Minuteur et chronomètre</a></div><div><h3>Texte</h3><a href="compteur-de-mots.html">Compteur de mots</a><a href="majuscules-minuscules.html">Majuscules / minuscules</a><a href="nombre-en-lettres.html">Nombre en lettres</a><a href="chiffres-romains.html">Chiffres romains</a></div><div><h3>Hasard et jeux</h3><a href="tirage-au-sort.html">Tirage au sort</a><a href="roue-de-la-fortune.html">Roue de la fortune</a><a href="pile-ou-face.html">Pile ou face et dés</a></div><div><h3>Générateurs</h3><a href="generateur-pseudo.html">Générateur de pseudo</a><a href="generateur-mot-de-passe.html">Générateur de mot de passe</a><a href="generateur-qr-code.html">Générateur de QR code</a></div></div>
+    </div>
+    <div class="foot-bot">
+      <span>© Outils Malins</span>
+      <span><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+const U={
+ "Longueur":{u:{"mm":0.001,"cm":0.01,"m":1,"km":1000,"pouce (in)":0.0254,"pied (ft)":0.3048,"yard":0.9144,"mile":1609.344,"mille marin":1852},d:["m","cm"]},
+ "Masse":{u:{"mg":1e-6,"g":0.001,"kg":1,"tonne":1000,"once (oz)":0.028349523125,"livre (lb)":0.45359237},d:["kg","g"]},
+ "Volume":{u:{"ml":0.001,"cl":0.01,"dl":0.1,"litre":1,"m³":1000,"cuillère à café":0.005,"cuillère à soupe":0.015,"tasse (US)":0.2365882365,"gallon (US)":3.785411784},d:["litre","ml"]},
+ "Surface":{u:{"mm²":1e-6,"cm²":1e-4,"m²":1,"are":100,"hectare":10000,"km²":1e6,"pied² (ft²)":0.09290304,"acre":4046.8564224},d:["m²","cm²"]},
+ "Vitesse":{u:{"m/s":1,"km/h":1/3.6,"mph":0.44704,"nœud":1852/3600},d:["km/h","m/s"]},
+ "Température":{t:1,u:{"°C":0,"°F":0,"K":0},d:["°C","°F"]},
+ "Durée":{u:{"seconde":1,"minute":60,"heure":3600,"jour":86400,"semaine":604800,"année (365 j)":31536000},d:["heure","minute"]},
+ "Données":{u:{"octet":1,"Ko":1024,"Mo":1048576,"Go":1073741824,"To":1099511627776},d:["Go","Mo"]}
+};
+const $=id=>document.getElementById(id),num=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Math.abs(n)>=1e15||(n!==0&&Math.abs(n)<1e-6)?n.toExponential(4).replace(".",","):(+n.toPrecision(10)).toLocaleString("fr-FR",{maximumFractionDigits:8});
+function toC(v,u){return u==="°C"?v:u==="°F"?(v-32)*5/9:v-273.15;}function fromC(v,u){return u==="°C"?v:u==="°F"?v*9/5+32:v+273.15;}
+function cv(v,a,b,k){const K=U[k];return K.t?fromC(toC(v,a),b):v*K.u[a]/K.u[b];}
+$("k").innerHTML=Object.keys(U).map(k=>`<option>${k}</option>`).join("");
+function fill(){const K=U[$("k").value],o=Object.keys(K.u).map(u=>`<option>${esc(u)}</option>`).join("");$("from").innerHTML=o;$("to").innerHTML=o;$("from").value=K.d[0];$("to").value=K.d[1];up();}
+function up(){const k=$("k").value,v=num($("v").value),a=$("from").value,b=$("to").value;
+ if(isNaN(v)){$("r").textContent="—";$("all").innerHTML="";return;}
+ $("r").textContent=fmt(v)+" "+a+" = "+fmt(cv(v,a,b,k))+" "+b;
+ $("all").innerHTML=Object.keys(U[k].u).filter(u=>u!==a).map(u=>`<div><span>${esc(u)}</span><b>${fmt(cv(v,a,u,k))}</b></div>`).join("");}
+$("k").onchange=fill;["v","from","to"].forEach(i=>$(i).oninput=up);
+$("sw").onclick=()=>{const a=$("from").value;$("from").value=$("to").value;$("to").value=a;up();};
+fill();
+</script>
+</body>
+</html>

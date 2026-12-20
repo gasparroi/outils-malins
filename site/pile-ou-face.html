@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pile ou face en ligne et lancer de dés virtuels</title>
+
+<meta name="description" content="Lance une pièce pour jouer à pile ou face, ou lance jusqu&#x27;à 10 dés virtuels (6, 8, 10, 12 ou 20 faces). Hasard équitable, statistiques des lancers.">
+<link rel="canonical" href="https://outils-malins.netlify.app/pile-ou-face.html">
+<meta property="og:site_name" content="Outils Malins">
+<meta property="og:title" content="Pile ou face en ligne et lancer de dés virtuels">
+<meta property="og:description" content="Lance une pièce pour jouer à pile ou face, ou lance jusqu&#x27;à 10 dés virtuels (6, 8, 10, 12 ou 20 faces). Hasard équitable, statistiques des lancers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://outils-malins.netlify.app/pile-ou-face.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1f6b57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE : renseigne ADSENSE_CLIENT dans core.py -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "La pièce est-elle vraiment équitable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, chaque lancer est tiré avec crypto.getRandomValues : pile et face ont exactement la même probabilité."}}, {"@type": "Question", "name": "Puis-je lancer un dé à 20 faces ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, choisis 20 dans « Faces ». On peut aussi lancer des dés à 4, 8, 10, 12 et 100 faces."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://outils-malins.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Pile ou face et dés", "item": "https://outils-malins.netlify.app/pile-ou-face.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+    <nav class="nav" aria-label="Catégories"><a href="index.html#calculs">Calculs</a><a href="index.html#dates">Dates et temps</a><a href="index.html#texte">Texte</a><a href="index.html#hasard">Hasard et jeux</a><a href="index.html#generateurs">Générateurs</a></nav>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="index.html#hasard">Hasard et jeux</a><span>›</span><span>Pile ou face et dés</span></nav>
+<section class="tool-head">
+  <span class="badge"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /><path d="M15 6h1v4" /><path d="m6.134 14.768.866-.5 2 3.464" /><circle cx="16" cy="8" r="6" /></svg></span>
+  <div><h1>Pile ou face et lancer de dés</h1><p class="lead">Une pièce pour trancher en une seconde, et des dés pour tous tes jeux de société ou de rôle.</p></div>
+</section>
+<section class="card tool">
+<div class="seg" role="tablist"><button class="on" data-p="coin">Pile ou face</button><button data-p="dice">Dés</button></div>
+<div id="pcoin" class="center">
+  <div class="coin" id="coin"><div class="f pile">PILE</div><div class="f face">FACE</div></div>
+  <p class="big" id="cres" aria-live="polite">&nbsp;</p>
+  <button class="btn" id="flip">Lancer la pièce</button>
+  <p class="hint" id="cstat">Pile : 0 · Face : 0</p>
+</div>
+<div id="pdice" hidden>
+  <div class="row">
+    <label>Nombre de dés <select id="dn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+    <label>Faces <select id="df"><option>4</option><option selected>6</option><option>8</option><option>10</option><option>12</option><option>20</option><option>100</option></select></label>
+  </div>
+  <div class="dice" id="dice" aria-live="polite"></div>
+  <p class="big center" id="dtot"></p>
+  <div class="center"><button class="btn" id="roll">Lancer les dés</button></div>
+</div>
+</section>
+<ul class="trust"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>Gratuit et illimité</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>Rien n'est envoyé ni enregistré</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Marche sur mobile</li></ul>
+<div class="ad-slot"><!-- PUBLICITÉ : emplacement pour une annonce AdSense manuelle --></div>
+<article class="article">
+<h2>Pile ou face : une chance sur deux</h2>
+<p>Avec une vraie pièce équilibrée, pile et face ont chacun <strong>50 % de chances</strong> de sortir. Notre pièce virtuelle utilise le générateur de hasard sécurisé de ton navigateur : elle est parfaitement équitable. Même après cinq « pile » de suite, le lancer suivant a toujours une chance sur deux d'être face.</p>
+<h2>Des dés pour tous les jeux</h2>
+<p>Dés à 6 faces pour les jeux de société classiques, et dés à 4, 8, 10, 12, 20 ou 100 faces pour les jeux de rôle. Tu peux lancer jusqu'à 10 dés à la fois : le total s'affiche automatiquement.</p>
+</article>
+<section class="faq"><h2>Questions fréquentes</h2><details><summary>La pièce est-elle vraiment équitable ?</summary><p>Oui, chaque lancer est tiré avec crypto.getRandomValues : pile et face ont exactement la même probabilité.</p></details><details><summary>Puis-je lancer un dé à 20 faces ?</summary><p>Oui, choisis 20 dans « Faces ». On peut aussi lancer des dés à 4, 8, 10, 12 et 100 faces.</p></details></section>
+<section class="related"><h2>Outils similaires</h2><div class="tiles"><a class="tile" href="tirage-au-sort.html" data-q="tirage au sort tire des gagnants ou crée des équipes."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg></span><span class="tile-t"><b>Tirage au sort</b><span>Tire des gagnants ou crée des équipes.</span></span></a><a class="tile" href="roue-de-la-fortune.html" data-q="roue de la fortune fais tourner la roue pour décider au hasard."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M6 12c0-1.7.7-3.2 1.8-4.2" /><circle cx="12" cy="12" r="2" /><path d="M18 12c0 1.7-.7 3.2-1.8 4.2" /></svg></span><span class="tile-t"><b>Roue de la fortune</b><span>Fais tourner la roue pour décider au hasard.</span></span></a><a class="tile" href="calcul-pourcentage.html" data-q="calcul de pourcentage pourcentages, hausses, baisses et réductions."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg></span><span class="tile-t"><b>Calcul de pourcentage</b><span>Pourcentages, hausses, baisses et réductions.</span></span></a><a class="tile" href="regle-de-trois.html" data-q="règle de trois trouve la valeur manquante d&#x27;une proportion."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1" /><line x1="5" x2="19" y1="12" y2="12" /><circle cx="12" cy="18" r="1" /></svg></span><span class="tile-t"><b>Règle de trois</b><span>Trouve la valeur manquante d'une proportion.</span></span></a><a class="tile" href="calcul-tva.html" data-q="calcul de tva passe du ht au ttc et inversement."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /><path d="M8 12h5" /></svg></span><span class="tile-t"><b>Calcul de TVA</b><span>Passe du HT au TTC et inversement.</span></span></a><a class="tile" href="calcul-moyenne.html" data-q="calcul de moyenne ta moyenne scolaire avec coefficients."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="tile-t"><b>Calcul de moyenne</b><span>Ta moyenne scolaire avec coefficients.</span></span></a></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+        <p>Des outils en ligne gratuits, simples et respectueux de ta vie privée. Tout fonctionne dans ton navigateur.</p></div>
+      <div class="foot-cols"><div><h3>Calculs</h3><a href="calcul-pourcentage.html">Calcul de pourcentage</a><a href="regle-de-trois.html">Règle de trois</a><a href="calcul-tva.html">Calcul de TVA</a><a href="calcul-moyenne.html">Calcul de moyenne</a><a href="calcul-imc.html">Calcul d'IMC</a><a href="convertisseur-unites.html">Convertisseur d'unités</a></div><div><h3>Dates et temps</h3><a href="calcul-age.html">Calcul d'âge</a><a href="jours-entre-deux-dates.html">Jours entre deux dates</a><a href="compte-a-rebours.html">Compte à rebours</a><a href="minuteur-chronometre.html">Minuteur et chronomètre</a></div><div><h3>Texte</h3><a href="compteur-de-mots.html">Compteur de mots</a><a href="majuscules-minuscules.html">Majuscules / minuscules</a><a href="nombre-en-lettres.html">Nombre en lettres</a><a href="chiffres-romains.html">Chiffres romains</a></div><div><h3>Hasard et jeux</h3><a href="tirage-au-sort.html">Tirage au sort</a><a href="roue-de-la-fortune.html">Roue de la fortune</a><a href="pile-ou-face.html">Pile ou face et dés</a></div><div><h3>Générateurs</h3><a href="generateur-pseudo.html">Générateur de pseudo</a><a href="generateur-mot-de-passe.html">Générateur de mot de passe</a><a href="generateur-qr-code.html">Générateur de QR code</a></div></div>
+    </div>
+    <div class="foot-bot">
+      <span>© Outils Malins</span>
+      <span><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+const $=id=>document.getElementById(id);const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;};
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));$("pcoin").hidden=b.dataset.p!=="coin";$("pdice").hidden=b.dataset.p!=="dice";});
+let deg=0,P=0,F=0,busy=false;
+$("flip").onclick=()=>{if(busy)return;busy=true;$("cres").innerHTML="&nbsp;";const face=rnd(2)===1;deg+=1800+(((face?180:0)-deg%360)+360)%360;
+ $("coin").style.transform=`rotateY(${deg}deg)`;setTimeout(()=>{face?F++:P++;$("cres").textContent=face?"Face !":"Pile !";$("cstat").textContent=`Pile : ${P} · Face : ${F}`;busy=false;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1100);};
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function die(v,f){if(f===6)return `<div class="die">${Array.from({length:9},(_,i)=>`<i${PIPS[v].includes(i)?' class="on"':""}></i>`).join("")}</div>`;return `<div class="die num"><b>${v}</b><small>d${f}</small></div>`;}
+$("roll").onclick=()=>{const n=+$("dn").value,f=+$("df").value,v=Array.from({length:n},()=>rnd(f)+1);
+ $("dice").innerHTML=v.map(x=>die(x,f)).join("");$("dice").classList.remove("shake");void $("dice").offsetWidth;$("dice").classList.add("shake");
+ $("dtot").textContent=n>1?"Total : "+v.reduce((a,b)=>a+b,0):"";};
+</script>
+</body>
+</html>

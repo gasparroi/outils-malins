@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul de TVA : convertir un prix HT en TTC et TTC en HT (20 %, 10 %, 5,5 %)</title>
+
+<meta name="description" content="Calculateur de TVA gratuit : passe d&#x27;un montant HT à TTC ou de TTC à HT avec les taux français (20 %, 10 %, 5,5 %, 2,1 %) ou un taux personnalisé.">
+<link rel="canonical" href="https://outils-malins.netlify.app/calcul-tva.html">
+<meta property="og:site_name" content="Outils Malins">
+<meta property="og:title" content="Calcul de TVA : convertir un prix HT en TTC et TTC en HT (20 %, 10 %, 5,5 %)">
+<meta property="og:description" content="Calculateur de TVA gratuit : passe d&#x27;un montant HT à TTC ou de TTC à HT avec les taux français (20 %, 10 %, 5,5 %, 2,1 %) ou un taux personnalisé.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://outils-malins.netlify.app/calcul-tva.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1f6b57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE : renseigne ADSENSE_CLIENT dans core.py -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Un micro-entrepreneur doit-il facturer la TVA ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, tant qu'il reste sous le seuil de la franchise en base de TVA. Il indique alors sur ses factures « TVA non applicable, art. 293 B du CGI »."}}, {"@type": "Question", "name": "Que veulent dire HT et TTC ?", "acceptedAnswer": {"@type": "Answer", "text": "HT veut dire hors taxes, et TTC toutes taxes comprises : le TTC est le prix que paie le client, TVA incluse."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://outils-malins.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Calcul de TVA", "item": "https://outils-malins.netlify.app/calcul-tva.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+    <nav class="nav" aria-label="Catégories"><a href="index.html#calculs">Calculs</a><a href="index.html#dates">Dates et temps</a><a href="index.html#texte">Texte</a><a href="index.html#hasard">Hasard et jeux</a><a href="index.html#generateurs">Générateurs</a></nav>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+
+<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span><a href="index.html#calculs">Calculs</a><span>›</span><span>Calcul de TVA</span></nav>
+<section class="tool-head">
+  <span class="badge"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" /><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /><path d="M8 12h5" /></svg></span>
+  <div><h1>Calcul de TVA</h1><p class="lead">Entre un montant, choisis s'il est HT ou TTC et le taux : tu obtiens le HT, la TVA et le TTC.</p></div>
+</section>
+<section class="card tool">
+<div class="seg" role="tablist"><button class="on" data-m="ht">Montant HT → TTC</button><button data-m="ttc">Montant TTC → HT</button></div>
+<div class="row">
+  <label>Montant (€) <input id="m" inputmode="decimal" placeholder="100"></label>
+  <label>Taux de TVA
+    <select id="t"><option value="20">20 % (normal)</option><option value="10">10 % (intermédiaire)</option><option value="5.5">5,5 % (réduit)</option><option value="2.1">2,1 % (particulier)</option><option value="x">Autre taux…</option></select>
+  </label>
+  <label id="ol" hidden>Taux (%) <input id="o" inputmode="decimal" placeholder="8,5"></label>
+</div>
+<div class="stats"><div><b id="ht">—</b><span>Montant HT</span></div><div><b id="tva">—</b><span>TVA</span></div><div><b id="ttc">—</b><span>Montant TTC</span></div></div>
+</section>
+<ul class="trust"><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>Gratuit et illimité</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>Rien n'est envoyé ni enregistré</li><li><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg>Marche sur mobile</li></ul>
+<div class="ad-slot"><!-- PUBLICITÉ : emplacement pour une annonce AdSense manuelle --></div>
+<article class="article">
+<h2>Les taux de TVA en France</h2>
+<p><strong>20 %</strong> : le taux normal, pour la plupart des produits et services. <strong>10 %</strong> : restauration, transports, travaux de rénovation. <strong>5,5 %</strong> : produits alimentaires, livres, énergie. <strong>2,1 %</strong> : médicaments remboursés, presse. Les taux sont différents en Corse et en outre-mer : choisis « Autre taux » dans ce cas.</p>
+<h2>Comment passer du HT au TTC ?</h2>
+<p>On multiplie le prix HT par (1 + taux). Avec une TVA à 20 % : 100 € HT × 1,20 = <strong>120 € TTC</strong>.</p>
+<h2>Comment passer du TTC au HT ?</h2>
+<p>On <strong>divise</strong> le prix TTC par (1 + taux). 120 € TTC ÷ 1,20 = <strong>100 € HT</strong>. Attention : enlever 20 % au prix TTC donne un résultat faux (120 − 20 % = 96 €).</p>
+</article>
+<section class="faq"><h2>Questions fréquentes</h2><details><summary>Un micro-entrepreneur doit-il facturer la TVA ?</summary><p>Non, tant qu&#x27;il reste sous le seuil de la franchise en base de TVA. Il indique alors sur ses factures « TVA non applicable, art. 293 B du CGI ».</p></details><details><summary>Que veulent dire HT et TTC ?</summary><p>HT veut dire hors taxes, et TTC toutes taxes comprises : le TTC est le prix que paie le client, TVA incluse.</p></details></section>
+<section class="related"><h2>Outils similaires</h2><div class="tiles"><a class="tile" href="calcul-pourcentage.html" data-q="calcul de pourcentage pourcentages, hausses, baisses et réductions."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><line x1="19" x2="5" y1="5" y2="19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></svg></span><span class="tile-t"><b>Calcul de pourcentage</b><span>Pourcentages, hausses, baisses et réductions.</span></span></a><a class="tile" href="regle-de-trois.html" data-q="règle de trois trouve la valeur manquante d&#x27;une proportion."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="6" r="1" /><line x1="5" x2="19" y1="12" y2="12" /><circle cx="12" cy="18" r="1" /></svg></span><span class="tile-t"><b>Règle de trois</b><span>Trouve la valeur manquante d'une proportion.</span></span></a><a class="tile" href="calcul-moyenne.html" data-q="calcul de moyenne ta moyenne scolaire avec coefficients."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span class="tile-t"><b>Calcul de moyenne</b><span>Ta moyenne scolaire avec coefficients.</span></span></a><a class="tile" href="calcul-imc.html" data-q="calcul d&#x27;imc ton indice de masse corporelle en un clic."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span><span class="tile-t"><b>Calcul d'IMC</b><span>Ton indice de masse corporelle en un clic.</span></span></a><a class="tile" href="convertisseur-unites.html" data-q="convertisseur d&#x27;unités longueurs, masses, volumes, températures…"><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg></span><span class="tile-t"><b>Convertisseur d'unités</b><span>Longueurs, masses, volumes, températures…</span></span></a><a class="tile" href="calcul-age.html" data-q="calcul d&#x27;âge ton âge exact en années, mois et jours."><span class="tile-ic"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /><path d="M2 21h20" /><path d="M7 8v3" /><path d="M12 8v3" /><path d="M17 8v3" /><path d="M7 4h.01" /><path d="M12 4h.01" /><path d="M17 4h.01" /></svg></span><span class="tile-t"><b>Calcul d'âge</b><span>Ton âge exact en années, mois et jours.</span></span></a></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#fff"/></svg><span>Outils Malins</span></a>
+        <p>Des outils en ligne gratuits, simples et respectueux de ta vie privée. Tout fonctionne dans ton navigateur.</p></div>
+      <div class="foot-cols"><div><h3>Calculs</h3><a href="calcul-pourcentage.html">Calcul de pourcentage</a><a href="regle-de-trois.html">Règle de trois</a><a href="calcul-tva.html">Calcul de TVA</a><a href="calcul-moyenne.html">Calcul de moyenne</a><a href="calcul-imc.html">Calcul d'IMC</a><a href="convertisseur-unites.html">Convertisseur d'unités</a></div><div><h3>Dates et temps</h3><a href="calcul-age.html">Calcul d'âge</a><a href="jours-entre-deux-dates.html">Jours entre deux dates</a><a href="compte-a-rebours.html">Compte à rebours</a><a href="minuteur-chronometre.html">Minuteur et chronomètre</a></div><div><h3>Texte</h3><a href="compteur-de-mots.html">Compteur de mots</a><a href="majuscules-minuscules.html">Majuscules / minuscules</a><a href="nombre-en-lettres.html">Nombre en lettres</a><a href="chiffres-romains.html">Chiffres romains</a></div><div><h3>Hasard et jeux</h3><a href="tirage-au-sort.html">Tirage au sort</a><a href="roue-de-la-fortune.html">Roue de la fortune</a><a href="pile-ou-face.html">Pile ou face et dés</a></div><div><h3>Générateurs</h3><a href="generateur-pseudo.html">Générateur de pseudo</a><a href="generateur-mot-de-passe.html">Générateur de mot de passe</a><a href="generateur-qr-code.html">Générateur de QR code</a></div></div>
+    </div>
+    <div class="foot-bot">
+      <span>© Outils Malins</span>
+      <span><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+const $=id=>document.getElementById(id),num=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});let mode="ht";
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.m;up();});
+$("t").onchange=()=>{$("ol").hidden=$("t").value!=="x";up();};
+function up(){const m=num($("m").value),r=($("t").value==="x"?num($("o").value):num($("t").value))/100;
+ if(isNaN(m)||isNaN(r)){["ht","tva","ttc"].forEach(i=>$(i).textContent="—");return;}
+ const ht=mode==="ht"?m:m/(1+r),ttc=mode==="ht"?m*(1+r):m;
+ $("ht").textContent=eur(ht);$("tva").textContent=eur(ttc-ht);$("ttc").textContent=eur(ttc);}
+$("m").oninput=up;$("o").oninput=up;
+</script>
+</body>
+</html>

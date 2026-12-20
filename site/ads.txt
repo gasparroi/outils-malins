@@ -1,0 +1,1 @@
+# Rempli automatiquement quand ADSENSE_CLIENT est renseigné dans core.py
