@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>TikTok Outils Malins</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#123f34}
+body{font-family:Inter,"Noto Color Emoji",sans-serif;color:#fff;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 80% 10%,#2a8a70 0%,transparent 60%),radial-gradient(900px 900px at 0% 100%,#e8743b55 0%,transparent 60%),#164e41}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff14 2px,transparent 2px);background-size:44px 44px}
+.cap{position:absolute;left:70px;right:70px;top:190px;text-align:center}
+.cap h1{font-size:86px;line-height:1.04;font-weight:900;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 6px 30px #0006}
+.cap h1 mark{background:#ffd23f;color:#142b24;padding:0 .14em;border-radius:.16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap p{font-size:44px;font-weight:700;margin-top:18px;opacity:.92;text-wrap:balance}
+.phone{position:absolute;left:50%;top:500px;width:620px;height:1342px;margin-left:-310px;border-radius:70px;background:#0c0c0c;padding:16px;box-shadow:0 40px 90px #0008,0 0 0 3px #ffffff22}
+.phone .scr{width:100%;height:100%;border-radius:56px;overflow:hidden;background:#fff;position:relative;padding-top:64px}
+.phone img{width:100%;display:block}
+.notch{position:absolute;top:30px;left:50%;width:150px;height:38px;margin-left:-75px;background:#0c0c0c;border-radius:20px;z-index:2}
+.pop{position:absolute;left:50%;top:1180px;transform:translateX(-50%);background:#ffd23f;color:#142b24;font-weight:900;font-size:76px;padding:20px 46px;border-radius:28px;box-shadow:0 20px 50px #0007;white-space:nowrap}
+.cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px 220px}
+.logo{width:170px;height:170px}
+.cta h2{font-size:104px;font-weight:900;letter-spacing:-.035em;margin:28px 0 10px}
+.cta .sub{font-size:48px;font-weight:700;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:46px 0}
+.chips span{background:#ffffff1f;border:2px solid #ffffff33;border-radius:999px;padding:12px 26px;font-size:34px;font-weight:700}
+.url{background:#fff;color:#164e41;font-size:46px;font-weight:900;padding:26px 40px;border-radius:26px;letter-spacing:-.01em;box-shadow:0 20px 50px #0006}
+.url small{display:block;font-size:30px;color:#5a6662;font-weight:700;margin-bottom:6px}
+.scene{position:absolute;inset:0}
+</style></head><body>
+<div class="bg"></div><div class="dots"></div>
+<div id="stage"></div>
+<script>
+const W=s=>`<mark>${s}</mark>`;
+const S=[
+ {d:3.0,k:"hook",h:`20 outils ${W("gratuits")} 🤯`,p:"que tu vas utiliser tous les jours"},
+ {d:4.2,k:"moy",h:`Ta ${W("moyenne")} en 2 secondes 🎓`,p:"avec les coefficients",f:t=>"moy"+(t<.7?0:t<1.4?1:t<2.1?2:3)},
+ {d:4.0,k:"nel",h:`Un ${W("chèque")} à remplir ? ✍️`,p:"il écrit le montant en lettres",f:t=>"nel"+Math.min(7,Math.floor(Math.max(0,t-.5)/.3))},
+ {d:4.0,k:"qr",h:`Ton ${W("Wi-Fi")} en QR code 📶`,p:"gratuit et sans limite",f:t=>"qr"+(t<.8?0:t<1.6?1:t<2.4?2:3)},
+ {d:4.0,k:"roue",h:`Qui fait la ${W("vaisselle")} ? 🎡`,p:"la roue décide pour toi",f:t=>"roue"+String(Math.min(66,Math.max(0,Math.floor((t-.6)*30)))).padStart(2,"0")},
+ {d:4.0,k:"cta"}
+];
+const T=S.reduce((a,s)=>a+s.d,0);window.DURATION=T;
+const imgs={};const names=["moy0","moy1","moy2","moy3",...Array.from({length:8},(_,i)=>"nel"+i),"qr0","qr1","qr2","qr3",...Array.from({length:67},(_,i)=>"roue"+String(i).padStart(2,"0"))];
+window.ready=Promise.all(names.map(n=>{const i=new Image();i.src="caps/"+n+".png";imgs[n]=i;return i.decode();})).then(()=>document.fonts.ready);
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const back=x=>{x=Math.min(1,Math.max(0,x));const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const tools=["Moyenne","Pourcentage","TVA","QR code","Nombre en lettres","Roue","Minuteur","Pseudo","Mot de passe","Règle de trois","Chiffres romains","+ 9 autres"];
+const stage=document.getElementById("stage");let cur=-1,el;
+function build(i){const s=S[i];stage.innerHTML="";el=document.createElement("div");el.className="scene";
+ if(s.k==="cta"){el.innerHTML=`<div class="cta"><svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#1f6b57"/></svg><h2>Outils Malins</h2><p class="sub">Gratuit · sans inscription · sur ton tel</p><div class="chips">${tools.map(t=>`<span>${t}</span>`).join("")}</div><div class="url"><small>Tape dans ton navigateur 👇</small>outils-malins-2syg.netlify.app</div></div>`;}
+ else{el.innerHTML=`<div class="cap"><h1>${s.h}</h1>${s.p?`<p>${s.p}</p>`:""}</div>`+(s.f?`<div class="phone"><div class="scr"><img></div><div class="notch"></div></div>`:"")+(s.k==="roue"?`<div class="pop">C'est Hugo ! 😂</div>`:"")+(s.k==="hook"?`<div class="chips" style="position:absolute;left:70px;right:70px;top:760px">${tools.map(t=>`<span style="font-size:46px;padding:16px 34px">${t}</span>`).join("")}</div>`:"");}
+ stage.appendChild(el);}
+window.render=function(t){let i=0,a=0;while(i<S.length-1&&t>=a+S[i].d){a+=S[i].d;i++;}const lt=t-a,s=S[i];
+ if(i!==cur){cur=i;build(i);}
+ const fin=Math.min(1,lt/.25),fout=i<S.length-1?Math.min(1,(s.d-lt)/.2):1;el.style.opacity=Math.min(fin,fout);
+ const h=el.querySelector(".cap");if(h){const k=back(lt/.45);h.style.transform=`scale(${.75+.25*k})`;h.style.opacity=Math.min(1,lt/.2);}
+ const ph=el.querySelector(".phone");if(ph){const k=ease(lt/.55);const z=s.k==="moy"&&lt>2.1?1+.06*ease((lt-2.1)/.6):1;ph.style.transform=`translateY(${(1-k)*700}px) scale(${z})`;
+  const img=ph.querySelector("img"),n=s.f(lt);if(img.dataset.n!==n){img.src=imgs[n].src;img.dataset.n=n;}}
+ if(s.k==="hook"){el.querySelectorAll(".chips span").forEach((c,j)=>{const k=back((lt-.35-j*.08)/.35);c.style.transform=`scale(${Math.max(0,k)})`;c.style.display="inline-block";});}
+ const pop=el.querySelector(".pop");if(pop){const k=back((lt-3.05)/.35);pop.style.transform=`translateX(-50%) scale(${Math.max(0,k)})`;}
+ if(s.k==="cta"){el.querySelectorAll(".cta>*").forEach((c,j)=>{const k=ease((lt-j*.15)/.45);c.style.opacity=k;c.style.transform=`translateY(${(1-k)*60}px)`;});}
+};
+</script></body></html>
