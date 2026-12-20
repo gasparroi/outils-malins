@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Reels Outils Malins</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#123f34}
+body{font-family:Inter,"Noto Color Emoji",sans-serif;color:#fff;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 80% 10%,#2a8a70 0%,transparent 60%),radial-gradient(900px 900px at 0% 100%,#e8743b55 0%,transparent 60%),#164e41}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff14 2px,transparent 2px);background-size:44px 44px}
+.cap{position:absolute;left:70px;right:70px;top:190px;text-align:center}
+.cap h1{font-size:86px;line-height:1.04;font-weight:900;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 6px 30px #0006}
+.cap h1 mark{background:#ffd23f;color:#142b24;padding:0 .14em;border-radius:.16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap p{font-size:44px;font-weight:700;margin-top:18px;opacity:.92;text-wrap:balance}
+.phone{position:absolute;left:50%;top:500px;width:620px;height:1342px;margin-left:-310px;border-radius:70px;background:#0c0c0c;padding:16px;box-shadow:0 40px 90px #0008,0 0 0 3px #ffffff22}
+.phone .scr{width:100%;height:100%;border-radius:56px;overflow:hidden;background:#fff;position:relative;padding-top:64px}
+.phone img{width:100%;display:block}
+.notch{position:absolute;top:30px;left:50%;width:150px;height:38px;margin-left:-75px;background:#0c0c0c;border-radius:20px;z-index:2}
+.pop{position:absolute;left:50%;top:1180px;transform:translateX(-50%);background:#ffd23f;color:#142b24;font-weight:900;font-size:76px;padding:20px 46px;border-radius:28px;box-shadow:0 20px 50px #0007;white-space:nowrap}
+.cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px 220px}
+.logo{width:170px;height:170px}
+.cta h2{font-size:104px;font-weight:900;letter-spacing:-.035em;margin:28px 0 10px}
+.cta .sub{font-size:48px;font-weight:700;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:46px 0}
+.chips span{background:#ffffff1f;border:2px solid #ffffff33;border-radius:999px;padding:12px 26px;font-size:34px;font-weight:700}
+.url{background:#fff;color:#164e41;font-size:46px;font-weight:900;padding:26px 40px;border-radius:26px;letter-spacing:-.01em;box-shadow:0 20px 50px #0006}
+.url small{display:block;font-size:30px;color:#5a6662;font-weight:700;margin-bottom:6px}
+.scene{position:absolute;inset:0}
+.card{position:absolute;left:50%;top:560px;width:700px;margin-left:-350px;background:#fff;color:#142b24;border-radius:44px;padding:56px;text-align:center;box-shadow:0 40px 90px #0008}
+.card img{width:440px;display:block;margin:10px auto 26px;image-rendering:pixelated}
+.card h3{font-size:58px;font-weight:900;letter-spacing:-.02em}
+.card p{font-size:34px;color:#5a6662;font-weight:700;margin-top:8px}
+.scan{position:absolute;left:290px;right:290px;height:10px;border-radius:5px;background:#3fdc8f;box-shadow:0 0 30px #3fdc8f}
+.ok{position:absolute;left:50%;top:1420px;transform:translateX(-50%);background:#3fdc8f;color:#0b2b1e;font-weight:900;font-size:64px;padding:18px 42px;border-radius:26px;white-space:nowrap}
+</style></head><body>
+<div class="bg"></div><div class="dots"></div>
+<div id="stage"></div>
+<script>
+const W=s=>`<mark>${s}</mark>`,pad=(n,k=2)=>String(n).padStart(k,"0");
+const seq=(pre,n,t0,fps=30)=>t=>pre+pad(Math.min(n,Math.max(0,Math.floor((t-t0)*fps))));
+const step=(names,dt,t0=0)=>t=>names[Math.min(names.length-1,Math.max(0,Math.floor((t-t0)/dt)))];
+const range=(pre,n)=>Array.from({length:n+1},(_,i)=>pre+pad(i));
+const URL_SITE="outils-malins-2syg.netlify.app";
+const V={
+ pseudo:{chips:["Gaming","Stylé","Mignon","Drôle"],S:[
+  {d:2.6,k:"hook",h:`Ton pseudo est ${W("nul")} ? 😭`,p:"voilà comment en trouver un stylé"},
+  {d:4.0,k:"phone",h:`${W("1 clic")} = 10 pseudos 🎮`,p:"Fortnite, Valorant, Discord…",f:step(["ps0","ps1","ps2","ps3","ps4"],.7,.3)},
+  {d:3.4,k:"phone",h:`Avec ton ${W("prénom")} dedans 🔥`,p:"tape&#8209;le et c'est réglé",f:step(["psw0","psw1","psw2","psw3","psw4"],.5,.2)},
+  {d:2.8,k:"phone",h:`Ou version ${W("drôle")} 😂`,p:"ChefCrêpe, TontonBrioche…",f:step(["psm0","psm1"],1,.2)},
+  {d:3.6,k:"cta",t:"Gratuit · illimité · sans inscription"}],
+  img:["ps0","ps1","ps2","ps3","ps4","psw0","psw1","psw2","psw3","psw4","psm0","psm1"]},
+ debats:{chips:["Roue","Pile ou face","Dés","Tirage au sort"],S:[
+  {d:2.6,k:"hook",h:`Pour régler ${W("tous")} les débats entre potes 😤`,p:""},
+  {d:4.4,k:"phone",h:`Qui paye le ${W("McDo")} ? 🍔`,p:"la roue décide",f:seq("rq",66,.2),pop:["C'est Nathan ! 💸",2.5]},
+  {d:3.6,k:"phone",h:`On joue à ${W("pile ou face")} ? 🪙`,p:"une vraie chance sur deux",f:t=>t<1.4?seq("pf",36,.15)(t):"pfres"},
+  {d:3.6,k:"cta",t:"Roue · pile ou face · dés · tirage au sort"}],
+  img:[...range("rq",66),...range("pf",36),"pfres"]},
+ wifi:{chips:["QR code","Wi-Fi","Gratuit"],S:[
+  {d:2.8,k:"hook",h:`Tes invités te demandent ${W("encore")} le code Wi-Fi ? 🙄`,p:""},
+  {d:3.6,k:"phone",h:`Crée un ${W("QR code")} Wi-Fi 📶`,p:"nom du réseau + mot de passe",f:step(["qr0","qr1","qr2","qr3"],.7,.3)},
+  {d:3.2,k:"card",h:`Imprime&#8209;le, pose&#8209;le sur le ${W("frigo")} 🧲`,p:""},
+  {d:2.6,k:"scan",h:`Ils ${W("scannent")}, ils sont connectés ✅`,p:"sans rien taper"},
+  {d:3.6,k:"cta",t:"QR code gratuit · n'expire jamais"}],
+  img:["qr0","qr1","qr2","qr3","qrcard"]}
+};
+const v=V[new URLSearchParams(location.search).get("v")||"pseudo"],S=v.S;
+window.DURATION=S.reduce((a,s)=>a+s.d,0);
+const imgs={};window.ready=Promise.all(v.img.map(n=>{const i=new Image();i.src="caps/"+n+".png";imgs[n]=i;return i.decode();})).then(()=>document.fonts.ready);
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const back=x=>{x=Math.min(1,Math.max(0,x));const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const stage=document.getElementById("stage");let cur=-1,el;
+function build(i){const s=S[i];stage.innerHTML="";el=document.createElement("div");el.className="scene";
+ if(s.k==="cta"){el.innerHTML=`<div class="cta"><svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M16 6.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9-6.9-2.6 6.9-2.6z" fill="#1f6b57"/></svg><h2>Outils Malins</h2><p class="sub">${s.t}</p><div class="chips">${["+ 20 outils gratuits"].map(t=>`<span>${t}</span>`).join("")}</div><div class="url"><small>Tape dans ton navigateur 👇</small>${URL_SITE}</div></div>`;}
+ else{let x=`<div class="cap"><h1>${s.h}</h1>${s.p?`<p>${s.p}</p>`:""}</div>`;
+  if(s.k==="phone")x+=`<div class="phone"><div class="scr"><img></div><div class="notch"></div></div>`;
+  if(s.pop)x+=`<div class="pop">${s.pop[0]}</div>`;
+  if(s.k==="hook")x+=`<div class="chips" style="position:absolute;left:70px;right:70px;top:820px">${v.chips.map(t=>`<span style="font-size:52px;padding:18px 38px">${t}</span>`).join("")}</div>`;
+  if(s.k==="card"||s.k==="scan")x+=`<div class="card"><img src="${imgs.qrcard.src}"><h3>Wi-Fi des invités</h3><p>Scanne avec l'appareil photo 📷</p></div>`;
+  if(s.k==="scan")x+=`<div class="scan"></div><div class="ok">Connecté ✅</div>`;
+  el.innerHTML=x;}
+ stage.appendChild(el);}
+window.render=function(t){let i=0,a=0;while(i<S.length-1&&t>=a+S[i].d){a+=S[i].d;i++;}const lt=t-a,s=S[i];
+ if(i!==cur){cur=i;build(i);}
+ const fin=i===0?1:Math.min(1,lt/.2),fout=i<S.length-1?Math.min(1,(s.d-lt)/.18):1;el.style.opacity=Math.min(fin,fout);
+ const h=el.querySelector(".cap");if(h){const k=back(lt/.4);h.style.transform=i===0?"none":`scale(${.75+.25*k})`;h.style.opacity=i===0?1:Math.min(1,lt/.18);}
+ const ph=el.querySelector(".phone");if(ph){const prevPhone=i>0&&S[i-1].k==="phone";const k=prevPhone?1:ease(lt/.4);ph.style.transform=`translateY(${(1-k)*700}px)`;
+  const img=ph.querySelector("img"),n=s.f(lt);if(img.dataset.n!==n){img.src=imgs[n].src;img.dataset.n=n;}}
+ if(s.k==="hook"){el.querySelectorAll(".chips span").forEach((c,j)=>{const k=back((lt-.15-j*.08)/.3);c.style.transform=`scale(${Math.max(0,k)})`;c.style.display="inline-block";});}
+ const pop=el.querySelector(".pop");if(pop){const k=back((lt-s.pop[1])/.3);pop.style.transform=`translateX(-50%) scale(${Math.max(0,k)})`;}
+ const card=el.querySelector(".card");if(card){const k=s.k==="card"?back(lt/.45):1;card.style.transform=`rotate(${s.k==="card"?(1-k)*-12:0}deg) scale(${s.k==="card"?.6+.4*k:1})`;}
+ const sc=el.querySelector(".scan");if(sc){const y=card.offsetTop+66+((Math.sin(lt*3.2-1.5)+1)/2)*440;sc.style.top=y+"px";sc.style.opacity=lt<1.4?1:0;
+  const ok=el.querySelector(".ok"),k=back((lt-1.3)/.3);ok.style.transform=`translateX(-50%) scale(${Math.max(0,k)})`;}
+ if(s.k==="cta"){el.querySelectorAll(".cta>*").forEach((c,j)=>{const k=ease((lt-j*.12)/.4);c.style.opacity=k;c.style.transform=`translateY(${(1-k)*60}px)`;});}
+};
+</script></body></html>
